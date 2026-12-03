@@ -1,0 +1,163 @@
+.photoOuterShell {
+  --px: 50%;
+  --py: 50%;
+  --p-opacity: 0;
+  --ptilt: perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0);
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  overflow: hidden;
+  transform: var(--ptilt);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+  box-shadow:
+    0 14px 32px -10px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+  animation: portraitFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.photoOuterShell:hover {
+  animation-play-state: paused;
+  box-shadow:
+    0 22px 44px -10px rgba(252, 170, 48, 0.34),
+    0 10px 24px -8px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(252, 170, 48, 0.55);
+}
+
+/* ALL-TIME smooth rotating luxury Mango Gold + Brushed Chrome bezel ring */
+.photoHaloSpinner {
+  position: absolute;
+  inset: -55%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.9) 0deg,
+    rgba(252, 170, 48, 0.95) 68deg,
+    rgba(148, 163, 184, 0.25) 140deg,
+    rgba(255, 255, 255, 0.85) 215deg,
+    rgba(252, 170, 48, 0.9) 285deg,
+    rgba(148, 163, 184, 0.35) 335deg,
+    rgba(255, 255, 255, 0.9) 360deg
+  );
+  animation: haloSpin 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.photoViewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(1.25rem - 2px);
+  background: #0d1016;
+}
+
+/* Gentle continuous breathing depth; smoothly zooms slightly closer on hover */
+.photoPortraitImg {
+  animation: portraitBreathe 9s ease-in-out infinite;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 350ms ease;
+  will-change: transform;
+}
+
+.photoOuterShell:hover .photoPortraitImg {
+  transform: scale(1.06);
+  filter: contrast(1.04) saturate(1.06);
+}
+
+/* ALL-TIME velvety Sapphire Crystal diagonal light sweep across frame */
+.photoSapphireSweep {
+  position: absolute;
+  inset: -25%;
+  width: 58%;
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(252, 170, 48, 0.16) 56%,
+    transparent 84%
+  );
+  transform: translate3d(-175%, 0, 0);
+  animation: sapphireSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Soft studio catchlight that follows the mouse cursor naturally without blocking faces */
+.photoCursorGlow {
+  position: absolute;
+  inset: 0;
+  opacity: var(--p-opacity);
+  background: radial-gradient(
+    160px circle at var(--px) var(--py),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(252, 170, 48, 0.22) 42%,
+    transparent 78%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 240ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Crisp inner specular bevel rim light */
+.photoInnerBevel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -10px 20px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes portraitFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes haloSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portraitBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes sapphireSweep {
+  0% {
+    transform: translate3d(-175%, 0, 0);
+  }
+  38%,
+  100% {
+    transform: translate3d(290%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoOuterShell,
+  .photoHaloSpinner,
+  .photoPortraitImg,
+  .photoSapphireSweep {
+    animation: none !important;
+  }
+}

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { AboutAurumSection } from "@/components/AboutAurumSection";
+import { FoundersSection } from "@/components/FoundersSection";
 import { PartnersHolographicSection } from "@/components/PartnersHolographicSection";
 import { WhyChooseAurumSection } from "@/components/WhyChooseAurumSection";
 import { RiderStoriesSection } from "@/components/RiderStoriesSection";
@@ -97,7 +98,10 @@ export default async function HomePage() {
         {/* SECTION 03 – ABOUT AURUM FLEET SOLUTIONS */}
         <AboutAurumSection />
 
-        {/* SECTION 04 – WHY CHOOSE AURUM */}
+        {/* SECTION 04 – FOUNDERS & LEADERSHIP */}
+        <FoundersSection />
+
+        {/* SECTION 05 – WHY CHOOSE AURUM */}
         <WhyChooseAurumSection />
 
         {/* 6. SUSTAINABILITY & VERIFIED TESTIMONIALS */}
