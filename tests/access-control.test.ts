@@ -73,6 +73,7 @@ describe("Broken Access Control & Deny-by-Default Regression Suite", () => {
         ["GET", "/api/business/register"],
         ["GET", "/api/investor/enquiries"],
         ["POST", "/api/public/catalog"],
+        ["GET", "/api/assistant"],
         ["POST", "/api/health"],
       ];
 
@@ -163,6 +164,7 @@ describe("Broken Access Control & Deny-by-Default Regression Suite", () => {
         ["GET", "/blog/ev-fleet-launch"],
         ["GET", "/api/health"],
         ["GET", "/api/public/catalog"],
+        ["POST", "/api/assistant"],
         ["POST", "/api/bookings"],
         ["POST", "/api/leads"],
       ];

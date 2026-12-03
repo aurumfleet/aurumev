@@ -43,6 +43,7 @@ const PUBLIC_PAGE_PREFIXES = ["/blog/"];
 const PUBLIC_API_ALLOWLIST: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   ["/api/health", new Set(["GET"])],
   ["/api/public/catalog", new Set(["GET"])],
+  ["/api/assistant", new Set(["POST"])],
   ["/api/bookings", new Set(["POST"])],
   ["/api/business/register", new Set(["POST"])],
   ["/api/investor/enquiries", new Set(["POST"])],

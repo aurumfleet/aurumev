@@ -1,0 +1,328 @@
+.orbWrapper {
+  animation: orbFloat 4.8s ease-in-out infinite;
+}
+
+.orbButton {
+  --ox: 50%;
+  --oy: 50%;
+  position: relative;
+  border-radius: 9999px;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.96) 0deg,
+    rgba(252, 170, 48, 0.95) 68deg,
+    rgba(148, 163, 184, 0.45) 140deg,
+    rgba(255, 255, 255, 0.96) 210deg,
+    rgba(252, 170, 48, 0.92) 285deg,
+    rgba(203, 213, 225, 0.65) 335deg,
+    rgba(255, 255, 255, 0.96) 360deg
+  );
+  box-shadow:
+    0 18px 42px -8px rgba(15, 15, 15, 0.42),
+    0 0 28px rgba(252, 170, 48, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.orbButton:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow:
+    0 24px 52px -8px rgba(15, 15, 15, 0.5),
+    0 0 36px rgba(252, 170, 48, 0.48),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+}
+
+.orbButton:active {
+  transform: scale(0.94);
+}
+
+.orbCore {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: radial-gradient(
+      circle at 28% 22%,
+      rgba(255, 255, 255, 0.32),
+      transparent 48%
+    ),
+    linear-gradient(155deg, #272b34 0%, #14171d 55%, #090b0f 100%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.42),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.55);
+}
+
+.orbLiquidSweep {
+  position: absolute;
+  inset: -40%;
+  width: 55%;
+  background: linear-gradient(
+    112deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(252, 170, 48, 0.22) 56%,
+    transparent 85%
+  );
+  animation: chromeSweep 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Outer Chrome Liquid Glass Panel */
+.drawerFrame {
+  --cx: 50%;
+  --cy: 30%;
+  --c-glow: 0;
+  border-radius: 1.85rem;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(148, 163, 184, 0.42) 26%,
+    rgba(252, 170, 48, 0.62) 56%,
+    rgba(255, 255, 255, 0.92) 82%,
+    rgba(203, 213, 225, 0.55) 100%
+  );
+  box-shadow:
+    0 32px 84px -12px rgba(10, 12, 18, 0.34),
+    0 12px 34px -8px rgba(252, 170, 48, 0.16),
+    0 0 0 1px rgba(15, 15, 15, 0.06);
+  animation: drawerSpringIn 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: bottom right;
+}
+
+.drawerSurface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: calc(1.85rem - 1.5px);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(246, 248, 252, 0.86) 52%,
+    rgba(238, 243, 249, 0.9) 100%
+  );
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(15, 15, 15, 0.05);
+}
+
+.drawerCursorCaustic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--c-glow);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    340px circle at var(--cx) var(--cy),
+    rgba(255, 255, 255, 0.72),
+    rgba(252, 170, 48, 0.08) 44%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+.headerChrome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #21252d 0%, #12141a 56%, #090a0e 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.headerShimmer {
+  position: absolute;
+  inset: -30%;
+  width: 46%;
+  background: linear-gradient(
+    112deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(252, 170, 48, 0.14) 55%,
+    transparent 85%
+  );
+  animation: chromeSweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.botBubbleGlass {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(248, 250, 253, 0.85) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 10px 28px -8px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 15, 15, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+.userBubbleChrome {
+  background: linear-gradient(145deg, #22262f 0%, #111318 65%, #090a0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 10px 24px -6px rgba(15, 15, 15, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.messageEnter {
+  animation: msgPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.botEyeLeft,
+.botEyeRight {
+  transform-origin: center;
+  animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+.botAntennaTip {
+  transform-origin: center;
+  animation: sparkBeat 2.2s ease-in-out infinite;
+}
+
+.botMascotFloat {
+  animation: botBob 3.4s ease-in-out infinite;
+}
+
+.typingDot {
+  animation: dotWave 1.15s ease-in-out infinite;
+}
+.typingDot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.typingDot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.chatScroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+.chatScroll::-webkit-scrollbar {
+  width: 5px;
+}
+.chatScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chatScroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.42);
+  border-radius: 9999px;
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes chromeSweep {
+  0% {
+    transform: translate3d(-165%, 0, 0);
+  }
+  42%,
+  100% {
+    transform: translate3d(295%, 0, 0);
+  }
+}
+
+@keyframes drawerSpringIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes msgPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes eyeBlink {
+  0%,
+  44%,
+  48%,
+  92%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  94% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes sparkBeat {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 1;
+  }
+}
+
+@keyframes botBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes dotWave {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbWrapper,
+  .orbLiquidSweep,
+  .headerShimmer,
+  .botEyeLeft,
+  .botEyeRight,
+  .botAntennaTip,
+  .botMascotFloat,
+  .typingDot,
+  .drawerFrame,
+  .messageEnter {
+    animation: none !important;
+  }
+}

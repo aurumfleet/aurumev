@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ContactSettings } from "@/lib/settings";
+import { AurumChatbot } from "./AurumChatbot";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 const FOOTER_GROUPS = [
@@ -269,6 +270,7 @@ export function FooterClient({ contact }: { contact: ContactSettings }) {
           </div>
         </div>
       </div>
+      <AurumChatbot contact={contact} />
       <WhatsAppButton whatsapp={contact.whatsapp} />
     </footer>
   );

@@ -8,6 +8,8 @@ export type AnalyticsEventName =
   | "whatsapp_click"
   | "calculator_complete"
   | "booking_request_submit"
+  | "chatbot_open"
+  | "chatbot_question"
   | "sign_up"
   | "payment_success";
 
