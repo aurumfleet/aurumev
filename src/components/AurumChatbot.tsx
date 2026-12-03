@@ -27,6 +27,7 @@ interface ChatMessage {
   highlights?: AssistantHighlight[];
   quickActions?: AssistantAction[];
   followUps?: string[];
+  engine?: "gemini" | "knowledge-fallback";
 }
 
 const STARTER_PROMPTS = [
@@ -384,24 +385,34 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
     setMood("thinking");
     trackAnalyticsEvent("chatbot_question", { source: "aurum_concierge" });
 
-    let responseData = answerAurumQuestion(trimmed, { contact });
+    const historyPayload = messages
+      .filter((m) => m.id !== "welcome-msg")
+      .slice(-8)
+      .map((m) => ({
+        role: m.role,
+        text: m.text.slice(0, 1500),
+      }));
+
+    let responseData: ReturnType<typeof answerAurumQuestion> & {
+      engine?: "gemini" | "knowledge-fallback";
+    } = answerAurumQuestion(trimmed, { contact });
     try {
       const apiPromise = fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({ message: trimmed, history: historyPayload }),
       }).then(async (res) => {
         if (!res.ok) return null;
         return (await res.json()) as typeof responseData;
       });
 
-      const minDelay = new Promise((resolve) => window.setTimeout(resolve, 320));
+      const minDelay = new Promise((resolve) => window.setTimeout(resolve, 260));
       const [apiResult] = await Promise.all([apiPromise, minDelay]);
       if (apiResult && typeof apiResult.reply === "string") {
         responseData = apiResult;
       }
     } catch {
-      await new Promise((resolve) => window.setTimeout(resolve, 260));
+      await new Promise((resolve) => window.setTimeout(resolve, 200));
     }
 
     const botMsg: ChatMessage = {
@@ -411,6 +422,7 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
       highlights: responseData.highlights,
       quickActions: responseData.quickActions,
       followUps: responseData.followUps,
+      engine: responseData.engine,
     };
 
     setIsThinking(false);

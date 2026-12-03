@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { query } from "@/lib/db";
 import { jsonError, jsonOk } from "@/lib/api-helpers";
-import { answerAurumQuestion, type LiveKnowledgeContext } from "@/lib/aurum-knowledge";
+import type { LiveKnowledgeContext } from "@/lib/aurum-knowledge";
+import { generateGeminiAssistantReply } from "@/lib/gemini-assistant";
 import {
   DEFAULT_CONTACT_SETTINGS,
   getSiteSetting,
@@ -16,6 +17,16 @@ const assistantRequestSchema = z.object({
     .trim()
     .min(1, "Please enter a question.")
     .max(500, "Question must be 500 characters or fewer."),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        text: z.string().trim().min(1).max(2000),
+      })
+    )
+    .max(10)
+    .optional()
+    .default([]),
 });
 
 async function loadLiveKnowledgeContext(): Promise<LiveKnowledgeContext> {
@@ -87,6 +98,10 @@ export async function POST(request: Request) {
   }
 
   const liveContext = await loadLiveKnowledgeContext();
-  const result = answerAurumQuestion(parsed.data.message, liveContext);
+  const result = await generateGeminiAssistantReply({
+    message: parsed.data.message,
+    history: parsed.data.history,
+    liveContext,
+  });
   return jsonOk(result);
 }

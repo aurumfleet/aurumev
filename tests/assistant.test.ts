@@ -1,5 +1,6 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { answerAurumQuestion } from "../src/lib/aurum-knowledge";
+import { generateGeminiAssistantReply } from "../src/lib/gemini-assistant";
 import { POST as assistantPost } from "../src/app/api/assistant/route";
 import { query, resetDbForTests } from "../src/lib/db";
 
@@ -9,6 +10,12 @@ describe("AURUM AI Concierge Knowledge Engine & API", () => {
     process.env.DATABASE_URL = "pglite://memory";
     await resetDbForTests();
     await query("SELECT 1");
+  });
+
+  afterEach(() => {
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.GEMINI_MODEL;
+    vi.unstubAllGlobals();
   });
 
   it("answers founder and leadership queries with Priyank Vashishtha only", () => {
@@ -83,5 +90,62 @@ describe("AURUM AI Concierge Knowledge Engine & API", () => {
     expect(body.reply).toContain("₹70,000");
     expect(body.reply).toContain("50 EVs");
     expect(body.quickActions.length).toBeGreaterThan(0);
+  });
+
+  it("uses Gemini API with website grounding & safe action allowlist when GEMINI_API_KEY is configured", async () => {
+    process.env.GEMINI_API_KEY = "test-gemini-key";
+    process.env.GEMINI_MODEL = "gemini-3.5-flash-lite";
+
+    const mockFetch = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      reply: "Namaste! Noida Sector 65 hub par **Mon–Sat, 09:00 AM – 07:00 PM IST** aa sakte hain.",
+                      highlights: [{ label: "Hub", value: "B 130, Sector 65, Noida" }],
+                      followUps: ["Documents kya lagenge?"],
+                      actionPaths: ["/locations", "https://evil.example/phish", "whatsapp"],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      )
+    );
+    vi.stubGlobal("fetch", mockFetch);
+
+    const res = await generateGeminiAssistantReply({
+      message: "Noida hub kab open rehta hai?",
+      history: [{ role: "user", text: "Hi" }],
+    });
+
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(res.engine).toBe("gemini");
+    expect(res.model).toBe("gemini-3.5-flash-lite");
+    expect(res.reply).toContain("Sector 65");
+    expect(res.quickActions.some((a) => a.href === "/locations")).toBe(true);
+    expect(res.quickActions.some((a) => a.href.includes("evil.example"))).toBe(false);
+  });
+
+  it("falls back cleanly to deterministic website knowledge if Gemini API errors", async () => {
+    process.env.GEMINI_API_KEY = "test-gemini-key";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("Service Unavailable", { status: 503 }))
+    );
+
+    const res = await generateGeminiAssistantReply({
+      message: "Who is the founder?",
+    });
+
+    expect(res.engine).toBe("knowledge-fallback");
+    expect(res.reply).toContain("Priyank Vashishtha");
   });
 });

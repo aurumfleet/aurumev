@@ -16,6 +16,7 @@ const CONFIDENTIAL_ENV_NAMES = [
   "PAYMENT_GATEWAY_KEY_ID",
   "PAYMENT_GATEWAY_KEY_SECRET",
   "PAYMENT_GATEWAY_WEBHOOK_SECRET",
+  "GEMINI_API_KEY",
 ];
 
 const SECRET_VALUE_PATTERNS: Array<{ name: string; regex: RegExp }> = [
@@ -93,9 +94,10 @@ describe("Credential & Secret Exposure Prevention Suite", () => {
     }
   });
 
-  it("ensures .env.example has empty AUTH_SECRET and .gitignore ignores .env files", () => {
+  it("ensures .env.example has empty AUTH_SECRET and GEMINI_API_KEY and .gitignore ignores .env files", () => {
     const envExample = fs.readFileSync(path.join(ROOT, ".env.example"), "utf-8");
     expect(envExample).toMatch(/^AUTH_SECRET=\s*$/m);
+    expect(envExample).toMatch(/^GEMINI_API_KEY=\s*$/m);
 
     const gitignore = fs.readFileSync(path.join(ROOT, ".gitignore"), "utf-8");
     expect(gitignore).toContain(".env");
