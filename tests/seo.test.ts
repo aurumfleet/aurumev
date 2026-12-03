@@ -132,7 +132,7 @@ describe("AURUM EV SEO Foundations", () => {
     };
     walk(appDir);
 
-    expect(pageFiles.length).toBe(22);
+    expect(pageFiles.length).toBe(19);
     for (const file of pageFiles) {
       const content = fs.readFileSync(file, "utf8");
       expect(content).toMatch(/export (const metadata|async function generateMetadata)/);

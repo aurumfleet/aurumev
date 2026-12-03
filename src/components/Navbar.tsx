@@ -16,7 +16,6 @@ const PRIMARY_LINKS = [
 
 const MORE_LINKS = [
   { href: "/about", label: "About Us", desc: "Aurum Fleet Solutions Pvt Ltd" },
-  { href: "/rider-onboarding", label: "Rider Onboarding", desc: "Apply with KYC & plan preference" },
   { href: "/how-it-works", label: "How It Works", desc: "Simple 6-step EV investment flow" },
   { href: "/faq", label: "FAQs", desc: "Answers on rentals & plans" },
   { href: "/blog", label: "Insights & Blog", desc: "EV mobility & fleet economics" },

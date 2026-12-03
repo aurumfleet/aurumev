@@ -7,7 +7,6 @@ import {
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const MAX_API_BODY_BYTES = 65_536; // 64 KB
-const MAX_RIDER_UPLOAD_BODY_BYTES = 16 * 1024 * 1024; // 16 MB for multipart KYC uploads on /api/rider-applications
 
 const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -29,8 +28,6 @@ const PUBLIC_PAGE_EXACT = new Set<string>([
   "/rental-policy",
   "/rentals",
   "/riders",
-  "/rider-onboarding",
-  "/rider-application-status",
   "/robots.txt",
   "/sitemap.xml",
   "/terms-and-conditions",
@@ -46,10 +43,6 @@ const PUBLIC_PAGE_PREFIXES = ["/blog/"];
 const PUBLIC_API_ALLOWLIST: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   ["/api/health", new Set(["GET"])],
   ["/api/public/catalog", new Set(["GET"])],
-  ["/api/otp/generate", new Set(["POST"])],
-  ["/api/otp/verify", new Set(["POST"])],
-  ["/api/rider-applications", new Set(["POST"])],
-  ["/api/rider-application-status", new Set(["POST"])],
   ["/api/bookings", new Set(["POST"])],
   ["/api/business/register", new Set(["POST"])],
   ["/api/investor/enquiries", new Set(["POST"])],
@@ -105,11 +98,7 @@ export async function middleware(request: NextRequest) {
   // 1. API protection: body size cap, rate limit, CSRF, allowlist & deny-by-default authz
   if (pathname.startsWith("/api/")) {
     const contentLength = Number(request.headers.get("content-length") || "0");
-    const maxBodyBytes =
-      pathname === "/api/rider-applications" && method === "POST"
-        ? MAX_RIDER_UPLOAD_BODY_BYTES
-        : MAX_API_BODY_BYTES;
-    if (Number.isFinite(contentLength) && contentLength > maxBodyBytes) {
+    if (Number.isFinite(contentLength) && contentLength > MAX_API_BODY_BYTES) {
       return NextResponse.json(
         { error: "Payload too large" },
         { status: 413 }
