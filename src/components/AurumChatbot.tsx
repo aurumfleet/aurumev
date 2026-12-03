@@ -301,6 +301,7 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
 
   const drawerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const latestExchangeRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -337,8 +338,20 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
   useEffect(() => {
     if (!isOpen) return;
     const scroller = scrollRef.current;
-    if (scroller) {
+    if (!scroller) return;
+
+    if (isThinking) {
       scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
+      return;
+    }
+
+    if (messages.length > 1 && latestExchangeRef.current) {
+      latestExchangeRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    } else {
+      scroller.scrollTo({ top: 0 });
     }
   }, [messages, isThinking, isOpen]);
 
@@ -350,10 +363,13 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 140);
+    const shouldFocusDesktop = window.matchMedia("(min-width: 640px)").matches;
+    const focusTimer = shouldFocusDesktop
+      ? window.setTimeout(() => inputRef.current?.focus(), 140)
+      : undefined;
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      window.clearTimeout(focusTimer);
+      if (focusTimer) window.clearTimeout(focusTimer);
     };
   }, [isOpen]);
 
@@ -504,7 +520,7 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
             onPointerLeave={handleDrawerPointerLeave}
             className={styles.drawerFrame}
           >
-            <div className={`${styles.drawerSurface} h-[min(74dvh,590px)] sm:h-[min(80vh,620px)]`}>
+            <div className={`${styles.drawerSurface} h-[min(74dvh,590px)] sm:h-[min(calc(100dvh-116px),610px)]`}>
               {/* Interactive Cursor-Tracking Liquid Optical Caustic */}
               <div aria-hidden="true" className={styles.drawerCursorCaustic} />
 
@@ -606,7 +622,8 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
                   return (
                     <div
                       key={msg.id}
-                      className={`${styles.messageEnter} flex flex-col items-start gap-2`}
+                      ref={isLatestBot ? latestExchangeRef : undefined}
+                      className={`${styles.messageEnter} flex flex-col items-start gap-2 scroll-mt-3`}
                     >
                       <div className="flex w-full items-start gap-2">
                         <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#0F0F0F]/10 bg-[#0F0F0F] shadow-sm">

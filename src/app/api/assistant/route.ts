@@ -10,6 +10,7 @@ import {
 } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 25;
 
 const assistantRequestSchema = z.object({
   message: z
@@ -97,7 +98,12 @@ export async function POST(request: Request) {
     return jsonError(parsed.error.issues[0]?.message || "Invalid question", 400);
   }
 
-  const liveContext = await loadLiveKnowledgeContext();
+  const liveContext = await Promise.race<LiveKnowledgeContext>([
+    loadLiveKnowledgeContext(),
+    new Promise<LiveKnowledgeContext>((resolve) =>
+      setTimeout(() => resolve({}), 1500)
+    ),
+  ]);
   const result = await generateGeminiAssistantReply({
     message: parsed.data.message,
     history: parsed.data.history,

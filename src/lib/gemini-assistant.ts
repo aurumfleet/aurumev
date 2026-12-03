@@ -276,7 +276,7 @@ async function callGeminiModel(
         },
       },
     }),
-    signal: AbortSignal.timeout(14_000),
+    signal: AbortSignal.timeout(8_500),
   });
 
   if (!response.ok) {
@@ -305,11 +305,38 @@ async function callGeminiModel(
   try {
     const jsonObj = JSON.parse(cleaned);
     const validated = geminiJsonSchema.safeParse(jsonObj);
-    if (!validated.success) {
-      return { status: 200, parsed: null };
+    if (validated.success) {
+      return { status: 200, parsed: validated.data };
     }
-    return { status: 200, parsed: validated.data };
+    if (
+      jsonObj &&
+      typeof jsonObj === "object" &&
+      typeof (jsonObj as { reply?: unknown }).reply === "string" &&
+      (jsonObj as { reply: string }).reply.trim().length > 0
+    ) {
+      return {
+        status: 200,
+        parsed: {
+          reply: (jsonObj as { reply: string }).reply.trim().slice(0, 3200),
+          highlights: [],
+          followUps: [],
+          actionPaths: [],
+        },
+      };
+    }
+    return { status: 200, parsed: null };
   } catch {
+    if (cleaned.length > 10 && !cleaned.startsWith("{")) {
+      return {
+        status: 200,
+        parsed: {
+          reply: cleaned.slice(0, 3200),
+          highlights: [],
+          followUps: [],
+          actionPaths: [],
+        },
+      };
+    }
     return { status: 200, parsed: null };
   }
 }
@@ -320,7 +347,8 @@ export async function generateGeminiAssistantReply(input: {
   liveContext?: LiveKnowledgeContext;
 }): Promise<GeminiAssistantResult> {
   const baseline = answerAurumQuestion(input.message, input.liveContext);
-  const apiKey = process.env.GEMINI_API_KEY?.trim() || "";
+  const rawApiKey = process.env.GEMINI_API_KEY?.trim() || "";
+  const apiKey = rawApiKey.replace(/^['"]+|['"]+$/g, "").trim();
 
   // Preserve fast, deterministic local engine in tests/offline environments unless explicitly enabled
   if (!apiKey) {
@@ -352,15 +380,20 @@ export async function generateGeminiAssistantReply(input: {
     },
   ];
 
-  const configuredModel = process.env.GEMINI_MODEL?.trim() || DEFAULT_PRIMARY_MODEL;
-  const candidateModels =
-    configuredModel === FALLBACK_GEMINI_MODEL
-      ? [configuredModel]
-      : [configuredModel, FALLBACK_GEMINI_MODEL];
+  const configuredModel = (process.env.GEMINI_MODEL?.trim() || DEFAULT_PRIMARY_MODEL).replace(
+    /^['"]+|['"]+$/g,
+    ""
+  );
+  const candidateModels = Array.from(
+    new Set([configuredModel, DEFAULT_PRIMARY_MODEL, FALLBACK_GEMINI_MODEL, "gemini-flash-latest"])
+  );
 
   for (const model of candidateModels) {
     try {
-      const { parsed } = await callGeminiModel(model, apiKey, systemInstruction, contents);
+      const { status, parsed } = await callGeminiModel(model, apiKey, systemInstruction, contents);
+      if (status === 401 || status === 403) {
+        break;
+      }
       if (parsed) {
         const highlights: AssistantHighlight[] =
           parsed.highlights.length > 0
