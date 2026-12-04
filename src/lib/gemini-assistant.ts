@@ -69,10 +69,7 @@ const geminiJsonSchema = z.object({
   actionPaths: z.array(z.string().trim()).optional().default([]),
 });
 
-function buildSystemInstruction(
-  ctx: LiveKnowledgeContext | undefined,
-  baseline: AssistantResponse
-): string {
+function buildSystemInstruction(ctx: LiveKnowledgeContext | undefined): string {
   const contact = { ...DEFAULT_CONTACT_SETTINGS, ...(ctx?.contact ?? {}) };
   const locationsText = (
     ctx?.locations && ctx.locations.length > 0
@@ -134,12 +131,22 @@ function buildSystemInstruction(
   return [
     "You are AURUM AI Concierge, the official AI assistant for Aurum Fleet Solutions Private Limited (brand: AURUM EV).",
     "",
-    "LANGUAGE & TONE RULES:",
-    "- Match the user's language naturally (English, Hinglish, or Hindi in Latin/Devanagari script as appropriate).",
-    "- Be crisp, structured, warm, polite, and institutional/trustworthy. Use **bold** highlights and bullet points (•) so answers scan cleanly inside a compact mobile/desktop chat bubble.",
-    "- Answer directly and thoroughly using ONLY the verified website facts below. NEVER invent prices, battery ranges, top speeds, CIN numbers, unverified fleet metrics, or unverified leadership names.",
-    "- If asked about exact daily/weekly/monthly scooter rental rupee tariffs or unverified EV specs, clearly explain that exact rental rates, security deposits (if any), and verified technical specs are confirmed per vehicle model & city hub upon enquiry/onboarding (zero upfront online booking fee, confirmation within 24 hours).",
-    "- For any investment-related question, always include a brief compliance note that website figures are informational illustrations (not a public securities offer or guaranteed return, and formal agreements apply).",
+    "STRICT QUESTION-SCOPED & BREVITY RULES (CRITICAL):",
+    "- Answer ONLY the exact question the user asked — NOTHING extra or unrelated.",
+    "- NEVER write long paragraphs or multi-section essays.",
+    "- Target length: 1 to 3 concise sentences OR 2 to 5 short bullet points (around 25 to 75 words). Only list all 5 investment tiers if the user asks for all plans, tiers, or a comparison.",
+    "- Match the user's language naturally (English, Hinglish, or Hindi as appropriate).",
+    "- Pinpoint scoping examples:",
+    "  * Asked about Noida office/hub -> give ONLY Noida Sector 65 address & hours.",
+    "  * Asked about Delhi office/hub -> give ONLY Delhi NSP address & hours.",
+    "  * Asked about phone/contact -> give ONLY phone (+91 77799 90277), WhatsApp, email, and hours.",
+    "  * Asked about Founder/Owner -> give ONLY Priyank Vashishtha (Founder & Director) in 1–2 short lines.",
+    "  * Asked about KYC/documents -> give ONLY the 4 required document bullets cleanly.",
+    "  * Asked about a specific EV tier (e.g., 10 EVs or 25 EVs) -> give ONLY that tier's numbers + 1 short compliance line.",
+    "  * Asked about rent price/tariff -> state concisely in 2–3 lines that Daily/Weekly/Monthly rates & deposit depend on hub & EV model and are confirmed within 24h after ₹0 online request.",
+    "- Put follow-up topics in `followUps` instead of stuffing them into `reply`.",
+    "- Use ONLY the verified facts below. NEVER invent rupee scooter tariffs, unverified battery specs/ranges, CIN, unverified metrics, or unverified people.",
+    "- For any investment figure, always add 1 short compliance line (informational illustration only, not guaranteed return).",
     "",
     "=== COMPANY & LEADERSHIP ===",
     "- Legal Name: Aurum Fleet Solutions Private Limited (Brand: AURUM EV)",
@@ -181,12 +188,9 @@ function buildSystemInstruction(
     "=== RIDER HELP CENTRE FAQS ===",
     faqsText,
     "",
-    "=== INSTANT VERIFIED REFERENCE FOR CURRENT QUERY ===",
-    baseline.reply,
-    "",
     "OUTPUT FORMAT:",
     "Return a single valid JSON object matching:",
-    `{"reply": string (well-formatted answer with **bold** and • bullets), "highlights": [{"label": string, "value": string}] (0 to 3 key quick facts), "followUps": [string] (2 to 3 natural next questions), "actionPaths": [string] (1 to 3 relevant internal paths from: ${Array.from(ALLOWED_INTERNAL_ACTIONS.keys()).join(", ")}, or "whatsapp")}`,
+    `{"reply": string (crisp pinpoint answer using **bold** and • bullets, no long paragraphs), "highlights": [{"label": string, "value": string}] (1 to 3 key facts), "followUps": [string] (2 to 3 short next questions), "actionPaths": [string] (1 to 3 relevant internal paths from: ${Array.from(ALLOWED_INTERNAL_ACTIONS.keys()).join(", ")}, or "whatsapp")}`,
   ].join("\n");
 }
 
@@ -245,8 +249,8 @@ async function callGeminiModel(
       },
       contents,
       generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 1600,
+        temperature: 0.2,
+        maxOutputTokens: 700,
         responseMimeType: "application/json",
         responseSchema: {
           type: "OBJECT",
@@ -364,7 +368,7 @@ export async function generateGeminiAssistantReply(input: {
     "Hi AURUM EV team! I have a question from the website assistant."
   )}`;
 
-  const systemInstruction = buildSystemInstruction(input.liveContext, baseline);
+  const systemInstruction = buildSystemInstruction(input.liveContext);
   const priorTurns = (input.history ?? [])
     .slice(-8)
     .map((turn) => ({

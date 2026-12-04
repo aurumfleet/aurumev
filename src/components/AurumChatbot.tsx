@@ -39,7 +39,7 @@ const STARTER_PROMPTS = [
   "B2B corporate fleet kaise milegi?",
 ] as const;
 
-const SESSION_STORAGE_KEY = "aurum_concierge_messages_v1";
+const SESSION_STORAGE_KEY = "aurum_concierge_messages_v2";
 
 function createWelcomeMessage(contact?: Partial<ContactSettings>): ChatMessage {
   const initial = answerAurumQuestion("hello", { contact });
@@ -228,26 +228,40 @@ function renderInlineFormatted(text: string): ReactNode[] {
   });
 }
 
+function isBulletLine(line: string): boolean {
+  const t = line.trim();
+  return (
+    t.startsWith("• ") ||
+    t.startsWith("- ") ||
+    t.startsWith("* ") ||
+    /^\d+\.\s/.test(t)
+  );
+}
+
+function stripBulletPrefix(line: string): string {
+  return line.trim().replace(/^(?:•|-|\*)\s+/, "");
+}
+
 function FormattedBotMessage({ text }: { text: string }) {
   const blocks = text.split(/\n{2,}/);
   return (
-    <div className="space-y-2.5 text-[13px] leading-[1.6] text-[#1E293B]">
+    <div className="space-y-2 text-[13px] leading-[1.6] text-[#1E293B]">
       {blocks.map((block, bIdx) => {
         const trimmed = block.trim();
         if (trimmed === "---") {
           return <hr key={bIdx} className="border-t border-[#0F0F0F]/10" />;
         }
 
-        const lines = block.split("\n");
-        const isBulletGroup = lines.every(
-          (l) => l.trim().startsWith("• ") || /^\d+\.\s/.test(l.trim()) || l.trim().startsWith("  ")
-        );
+        const lines = block.split("\n").filter((l) => l.trim().length > 0);
+        const isBulletGroup =
+          lines.length > 0 &&
+          lines.every((l) => isBulletLine(l) || l.startsWith("  "));
 
         if (isBulletGroup) {
           return (
             <ul key={bIdx} className="space-y-1.5 pl-0.5">
               {lines.map((line, lIdx) => {
-                const clean = line.trim().replace(/^•\s+/, "");
+                const clean = stripBulletPrefix(line);
                 return (
                   <li key={lIdx} className="flex items-start gap-2">
                     <span
@@ -265,8 +279,7 @@ function FormattedBotMessage({ text }: { text: string }) {
         return (
           <div key={bIdx} className="space-y-1">
             {lines.map((line, lIdx) => {
-              const t = line.trim();
-              if (t.startsWith("• ") || /^\d+\.\s/.test(t)) {
+              if (isBulletLine(line)) {
                 return (
                   <p key={lIdx} className="flex items-start gap-2">
                     <span
@@ -274,12 +287,12 @@ function FormattedBotMessage({ text }: { text: string }) {
                       className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#FCAA30]"
                     />
                     <span className="flex-1">
-                      {renderInlineFormatted(t.replace(/^•\s+/, ""))}
+                      {renderInlineFormatted(stripBulletPrefix(line))}
                     </span>
                   </p>
                 );
               }
-              return <p key={lIdx}>{renderInlineFormatted(t)}</p>;
+              return <p key={lIdx}>{renderInlineFormatted(line.trim())}</p>;
             })}
           </div>
         );
@@ -303,6 +316,7 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const latestExchangeRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const msgSeqRef = useRef(0);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setVisible(true), 450);
@@ -346,9 +360,10 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
     }
 
     if (messages.length > 1 && latestExchangeRef.current) {
-      latestExchangeRef.current.scrollIntoView({
+      const targetTop = Math.max(0, latestExchangeRef.current.offsetTop - 12);
+      scroller.scrollTo({
+        top: targetTop,
         behavior: "smooth",
-        block: "start",
       });
     } else {
       scroller.scrollTo({ top: 0 });
@@ -389,8 +404,9 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
     const trimmed = rawQuestion.trim();
     if (!trimmed || isThinking) return;
 
+    msgSeqRef.current += 1;
     const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
+      id: `u-${Date.now()}-${msgSeqRef.current}`,
       role: "user",
       text: trimmed,
     };
@@ -431,8 +447,9 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
       await new Promise((resolve) => window.setTimeout(resolve, 200));
     }
 
+    msgSeqRef.current += 1;
     const botMsg: ChatMessage = {
-      id: `a-${Date.now()}`,
+      id: `a-${Date.now()}-${msgSeqRef.current}`,
       role: "assistant",
       text: responseData.reply,
       highlights: responseData.highlights,
@@ -590,8 +607,9 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
                         <button
                           key={prompt}
                           type="button"
+                          disabled={isThinking}
                           onClick={() => sendMessage(prompt)}
-                          className="rounded-full border border-[#0F0F0F]/10 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#0F0F0F] shadow-[0_2px_8px_rgba(15,15,15,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCAA30] hover:bg-[#FAF7F0]"
+                          className="rounded-full border border-[#0F0F0F]/10 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#0F0F0F] shadow-[0_2px_8px_rgba(15,15,15,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCAA30] hover:bg-[#FAF7F0] disabled:opacity-50"
                         >
                           {prompt}
                         </button>
@@ -715,8 +733,9 @@ export function AurumChatbot({ contact }: { contact: ContactSettings }) {
                               <button
                                 key={q}
                                 type="button"
+                                disabled={isThinking}
                                 onClick={() => sendMessage(q)}
-                                className="rounded-full border border-[#C69A43]/35 bg-[#FAF7F0]/90 px-2.5 py-1 text-[11px] font-medium text-[#8E671D] transition hover:-translate-y-0.5 hover:border-[#FCAA30] hover:bg-[#FAF7F0]"
+                                className="rounded-full border border-[#C69A43]/35 bg-[#FAF7F0]/90 px-2.5 py-1 text-[11px] font-medium text-[#8E671D] transition hover:-translate-y-0.5 hover:border-[#FCAA30] hover:bg-[#FAF7F0] disabled:opacity-50"
                               >
                                 {q}
                               </button>

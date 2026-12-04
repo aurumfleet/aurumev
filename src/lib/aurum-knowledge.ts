@@ -311,25 +311,19 @@ const TOPICS: readonly KnowledgeTopic[] = [
     phrases: ["hello aurum", "hi aurum", "who are you", "kya kar sakte ho"],
     build: (ctx) => ({
       text:
-        `Namaste! Main **AURUM AI Concierge** hoon — **Aurum Fleet Solutions Pvt Ltd (AURUM EV)** ka official assistant.\n\n` +
-        `Mere paas website ki poori jaankari hai. Aap mujhse kisi bhi topic par instant detail pooch sakte hain:\n` +
-        `• **EV Scooter Rentals:** Daily, Weekly, Monthly & Corporate plans (Delhi & Noida)\n` +
-        `• **Delivery Partner Onboarding:** Zomato, Swiggy, Blinkit, Zepto, Rapido, Porter etc. & KYC checklist\n` +
-        `• **EV Investment Plans:** ₹70,000/EV model, 2–50 EVs tiers & 48-month payouts\n` +
-        `• **Service Hubs & Support:** Noida Sector 65 & Delhi NSP addresses, breakdown help & policies\n` +
-        `• **Direct Team:** ${ctx.phone} | ${ctx.email}`,
+        `Namaste! Main **AURUM AI Concierge** hoon.\n\n` +
+        `Aap mujhse EV Rentals (Delhi & Noida), KYC Documents, Investment Plans (₹70,000/EV), Hubs, ya B2B Fleet ke baare mein seedha pooch sakte hain.`,
       highlights: [
         { label: "Cities Active", value: "Delhi & Noida" },
-        { label: "Investment / EV", value: "₹70,000 incl. GST" },
         { label: "Support", value: ctx.phone },
       ],
       actions: [
         { label: "Book EV Rental →", href: "/rentals#book" },
-        { label: "Investment Calculator →", href: "/invest#investment-calculator" },
+        { label: "Investment Plans →", href: "/invest#investment-calculator" },
       ],
       followUps: [
         "EV rent par kaise le sakte hain?",
-        "Investment plans ka full breakdown batao",
+        "Investment plans (₹70k/EV) batao",
         "Noida aur Delhi office address kya hai?",
       ],
     }),
@@ -368,16 +362,12 @@ const TOPICS: readonly KnowledgeTopic[] = [
     priorityBoost: 2,
     build: () => ({
       text:
-        `**Aurum Fleet Solutions Private Limited (AURUM EV)** ek Indian electric two-wheeler rental aur managed fleet ecosystem company hai (Incorporated: **21 May 2026**).\n\n` +
         `• **Founder & Director:** **Priyank Vashishtha** (Noida · Delhi-NCR)\n` +
-        `• **Leadership Focus:** Mobility Strategy, Fleet Governance, aur Partner Ecosystem — institutional last-mile delivery partnerships aur structured EV fleet operations build karna.\n` +
-        `• **Mission:** Reliable EV rental solutions aur efficient fleet operations ke through electric mobility ko accessible banana.\n` +
-        `• **Vision:** India ke electric mobility transition ke liye scalable aur sustainable fleet ecosystem build karna.\n` +
-        `• **Core Pillars:** Operational Integrity, Transparency First (written agreements, zero hidden charges), Partnership over Transaction, aur strict Asset Discipline.`,
+        `• **Company:** Aurum Fleet Solutions Private Limited (**AURUM EV**, Incorporated 21 May 2026)\n` +
+        `• **Focus:** Mobility strategy, fleet governance aur last-mile EV rental & fleet operations.`,
       highlights: [
         { label: "Founder & Director", value: "Priyank Vashishtha" },
-        { label: "Legal Entity", value: "Aurum Fleet Solutions Pvt Ltd" },
-        { label: "Incorporated", value: "21 May 2026" },
+        { label: "Company", value: "Aurum Fleet Solutions Pvt Ltd" },
       ],
       actions: [
         { label: "View Founder Section →", href: "/#founders" },
@@ -385,7 +375,7 @@ const TOPICS: readonly KnowledgeTopic[] = [
       ],
       followUps: [
         "Delhi aur Noida hubs kaha par hain?",
-        "Aurum EV ke partner platforms kaun se hain?",
+        "EV rent par kaise le sakte hain?",
         "Contact number aur timing kya hai?",
       ],
     }),
@@ -434,31 +424,93 @@ const TOPICS: readonly KnowledgeTopic[] = [
       "kaha par hai",
     ],
     priorityBoost: 2,
-    build: (ctx) => ({
-      text:
-        `AURUM EV currently **Delhi aur Noida** mein active service hubs operate karta hai:\n\n` +
-        `• **Noida Office (Sector 65 Hub):**\n  ${ctx.noidaAddress}\n` +
-        `• **Delhi Office (Netaji Subhash Place Hub):**\n  ${ctx.delhiAddress}\n\n` +
-        `**Operating Hours:** ${ctx.hours}\n` +
-        `**Phone & WhatsApp:** ${ctx.phone}\n` +
-        `**Support Email:** ${ctx.email}\n\n` +
-        `**Har Hub Par Available Services:** Vehicle handover & collection, Scheduled maintenance bay, Rider onboarding & KYC verification, Emergency breakdown support, Document processing, aur Spare parts availability.`,
-      highlights: [
-        { label: "Noida Hub", value: "B 130, Sector 65, Noida" },
-        { label: "Delhi Hub", value: "Pearl Best Heights-1, NSP" },
-        { label: "Hours", value: ctx.hours },
-      ],
-      actions: [
-        { label: "View Service Hubs →", href: "/locations" },
-        { label: "Chat on WhatsApp →", href: ctx.whatsappHref, external: true },
-        { label: "Contact Page →", href: "/contact" },
-      ],
-      followUps: [
-        "Hub par KYC me kaunse documents chahiye?",
-        "EV rental book karne ka process kya hai?",
-        "Breakdown hone par support kaise milta hai?",
-      ],
-    }),
+    build: (ctx, normalized) => {
+      const asksNoida = /\b(noida|sector 65|65)\b/.test(normalized);
+      const asksDelhi = /\b(delhi|nsp|netaji|subhash)\b/.test(normalized);
+      const asksContact = /\b(phone|number|whatsapp|call|email|mail|contact)\b/.test(normalized);
+
+      if (asksNoida && !asksDelhi) {
+        return {
+          text:
+            `• **Noida Hub (Sector 65):** ${ctx.noidaAddress}\n` +
+            `• **Timings:** ${ctx.hours} | **Phone:** ${ctx.phone}`,
+          highlights: [
+            { label: "Noida Hub", value: "B 130, Sector 65, Noida" },
+            { label: "Hours", value: ctx.hours },
+          ],
+          actions: [
+            { label: "View Service Hubs →", href: "/locations" },
+            { label: "Chat on WhatsApp →", href: ctx.whatsappHref, external: true },
+          ],
+          followUps: [
+            "Delhi hub address kya hai?",
+            "Hub par KYC me kya documents chahiye?",
+            "EV rental kaise book kare?",
+          ],
+        };
+      }
+
+      if (asksDelhi && !asksNoida) {
+        return {
+          text:
+            `• **Delhi Hub (Netaji Subhash Place):** ${ctx.delhiAddress}\n` +
+            `• **Timings:** ${ctx.hours} | **Phone:** ${ctx.phone}`,
+          highlights: [
+            { label: "Delhi Hub", value: "Pearl Best Heights-1, NSP" },
+            { label: "Hours", value: ctx.hours },
+          ],
+          actions: [
+            { label: "View Service Hubs →", href: "/locations" },
+            { label: "Chat on WhatsApp →", href: ctx.whatsappHref, external: true },
+          ],
+          followUps: [
+            "Noida hub address kya hai?",
+            "Hub par KYC me kya documents chahiye?",
+            "EV rental kaise book kare?",
+          ],
+        };
+      }
+
+      if (asksContact && !asksNoida && !asksDelhi) {
+        return {
+          text:
+            `• **Phone & WhatsApp:** ${ctx.phone}\n` +
+            `• **Support Email:** ${ctx.email}\n` +
+            `• **Timings:** ${ctx.hours}`,
+          highlights: [
+            { label: "Phone / WhatsApp", value: ctx.phone },
+            { label: "Email", value: ctx.email },
+          ],
+          actions: [
+            { label: "Chat on WhatsApp →", href: ctx.whatsappHref, external: true },
+            { label: "Contact Form →", href: "/contact" },
+          ],
+          followUps: [
+            "Noida aur Delhi office addresses kya hain?",
+            "EV rent par kaise milegi?",
+          ],
+        };
+      }
+
+      return {
+        text:
+          `• **Noida Hub:** ${ctx.noidaAddress}\n` +
+          `• **Delhi Hub:** ${ctx.delhiAddress}\n` +
+          `• **Hours & Support:** ${ctx.hours} | **${ctx.phone}** | ${ctx.email}`,
+        highlights: [
+          { label: "Noida Hub", value: "B 130, Sector 65, Noida" },
+          { label: "Delhi Hub", value: "Pearl Best Heights-1, NSP" },
+        ],
+        actions: [
+          { label: "View Service Hubs →", href: "/locations" },
+          { label: "Chat on WhatsApp →", href: ctx.whatsappHref, external: true },
+        ],
+        followUps: [
+          "Hub par KYC me kaunse documents chahiye?",
+          "EV rental book karne ka process kya hai?",
+        ],
+      };
+    },
   },
   {
     id: "investment-plans",
@@ -630,36 +682,25 @@ const TOPICS: readonly KnowledgeTopic[] = [
       "how much does it cost",
     ],
     priorityBoost: 1,
-    build: (ctx) => {
-      const planBullets = ctx.plans
-        .map((p) => `• **${p.name}** (${p.duration} · ${p.category}): ${p.description}`)
-        .join("\n");
-
-      return {
-        text:
-          `Aurum Fleet ke through aap bina scooter kharide (**No upfront purchase / No loan EMI**) Delhi & Noida mein EV two-wheeler rent par le sakte hain — personal commuting aur delivery dono ke liye.\n\n` +
-          `**Available Rental Plans:**\n${planBullets}\n\n` +
-          `**Tariff, Advance & Security Deposit Rule:**\n` +
-          `• Exact daily/weekly/monthly tariff, GST aur refundable security deposit (if any) aapke selected EV model, city hub (Delhi NSP / Noida Sector 65) aur rental agreement ke hisaab se booking confirmation par share kiye jaate hain.\n` +
-          `• Online booking request submit karte samay **koi upfront payment nahi** hoti — team **24 hours** mein availability aur final quote confirm karti hai.\n` +
-          `• Rental period complete hone par vehicle return ya renewal/extension option choose kar sakte hain; plan change availability & agreement conditions par depend karta hai.`,
-        highlights: [
-          { label: "Durations", value: "Daily · Weekly · Monthly" },
-          { label: "Online Booking Fee", value: "₹0 (Confirm in 24h)" },
-          { label: "Cities", value: "Delhi & Noida" },
-        ],
-        actions: [
-          { label: "Apply for EV Rental →", href: "/rentals#book" },
-          { label: "How It Works (4 Steps) →", href: "/how-it-works" },
-          { label: "WhatsApp for Tariff →", href: ctx.whatsappHref, external: true },
-        ],
-        followUps: [
-          "Rental ke liye kaunse KYC documents chahiye?",
-          "Delivery partners (Zomato/Blinkit/Swiggy) ke liye kya options hain?",
-          "EV ke specs, battery range aur charging details batao",
-        ],
-      };
-    },
+    build: (ctx) => ({
+      text:
+        `Aurum mein bina scooter kharide Delhi & Noida ke liye **Daily, Weekly (7-day), Monthly (30-day) & Corporate** EV rental plans available hain.\n\n` +
+        `• **Tariff & Deposit:** Exact rate, GST aur security deposit (if any) aapke hub aur EV model ke hisaab se confirmation par share hote hain.\n` +
+        `• **Booking:** Online request par **₹0 fee** hai — team **24 hours** mein quote aur availability confirm karti hai.`,
+      highlights: [
+        { label: "Plans", value: "Daily · Weekly · Monthly" },
+        { label: "Online Booking", value: "₹0 (24h Confirmation)" },
+      ],
+      actions: [
+        { label: "Apply for EV Rental →", href: "/rentals#book" },
+        { label: "WhatsApp for Tariff →", href: ctx.whatsappHref, external: true },
+      ],
+      followUps: [
+        "KYC me kaunse documents chahiye?",
+        "Delivery riders (Blinkit/Zomato) ke liye options?",
+        "How It Works (4 steps) batao",
+      ],
+    }),
   },
   {
     id: "delivery-partners-riders",
@@ -697,29 +738,23 @@ const TOPICS: readonly KnowledgeTopic[] = [
     ],
     priorityBoost: 2,
     build: () => {
-      const partnerNames = ECOSYSTEM_PARTNERS.map((p) => `${p.name} (${p.sector})`).join(", ");
+      const partnerNames = ECOSYSTEM_PARTNERS.map((p) => p.name).join(", ");
       return {
         text:
-          `Haan! Aap **bina apni scooter kharide** Aurum EV rent par lekar delivery work start kar sakte hain.\n\n` +
-          `**Built for Last-Mile & Quick-Commerce Riders:**\n` +
-          `• **Flexible Weekly & Monthly Plans:** Rider earning cycles ke hisaab se flexible terms, bina kisi unnecessary long-term lock-in ke.\n` +
-          `• **Lower Daily Running Cost:** Petrol price spikes aur engine oil servicing ki jagah predictable electric charging cost — aap homepage ke **Savings Calculator** par apni exact city fuel vs EV savings calculate kar sakte hain.\n` +
-          `• **Ecosystem Focus:** Hamara fleet last-mile platforms jaise ${partnerNames} par kaam karne wale riders ki mobility needs ke liye structured hai.\n` +
-          `• **Hub Support Included:** Scheduled preventive servicing aur Delhi/Noida hub assistance rental agreement ke according covered rehti hai.`,
+          `Haan, aap bina apni scooter kharide Weekly ya Monthly EV rental lekar delivery work start kar sakte hain.\n\n` +
+          `• **Platforms Supported:** ${partnerNames}\n` +
+          `• **Included:** Flexible plans (no long-term lock-in), scheduled hub maintenance aur zero engine-oil/petrol hassles.`,
         highlights: [
-          { label: "Onboarding", value: "3 Simple Steps" },
-          { label: "Top Platforms", value: "Blinkit, Zomato, Swiggy+" },
-          { label: "Maintenance", value: "Hub Servicing Included" },
+          { label: "Platforms", value: "Blinkit, Zomato, Swiggy+" },
+          { label: "Servicing", value: "Hub Support Included" },
         ],
         actions: [
-          { label: "Delivery Rider Plans →", href: "/riders" },
-          { label: "Calculate Fuel Savings →", href: "/#calculator" },
           { label: "Book Delivery EV →", href: "/rentals?category=delivery#book" },
+          { label: "Calculate Fuel Savings →", href: "/#calculator" },
         ],
         followUps: [
-          "Delivery rider onboarding ke 3 steps kya hain?",
-          "Delivery app ID aur KYC me kya documents lagenge?",
-          "Petrol scooter vs EV rental cost comparison dikhao",
+          "Delivery KYC me kaunse documents chahiye?",
+          "Rental booking ke 3–4 steps kya hain?",
         ],
       };
     },
@@ -766,32 +801,22 @@ const TOPICS: readonly KnowledgeTopic[] = [
     priorityBoost: 2,
     build: () => ({
       text:
-        `Aurum EV onboarding **4 clean steps** (ya 3 quick hub steps) mein complete hoti hai:\n\n` +
         `**Required KYC Documents:**\n` +
-        `1. **Government Photo ID:** Aadhaar Card & PAN Card\n` +
-        `2. **Driving Licence:** Valid 2-Wheeler Driving Licence — requirement EV ki legal category aur Indian motor vehicle rules ke according depend karti hai (booking par staff confirm karega)\n` +
-        `3. **Current Delhi / Noida Address Proof:** Rental Agreement / Utility Bill / Voter ID\n` +
-        `4. **Delivery Partner App ID:** Active Zomato, Swiggy, Blinkit, Zepto etc. profile (delivery rider plans ke liye)\n\n` +
-        `**Onboarding Steps:**\n` +
-        `• **Step 01:** [Booking Form](/rentals#book) par city (Delhi / Noida), plan & category select karke details submit karein.\n` +
-        `• **Step 02:** Operations team **24 hours** ke andar hub availability confirm karti hai.\n` +
-        `• **Step 03:** Sector 65 (Noida) ya NSP (Delhi) hub par KYC verification karein.\n` +
-        `• **Step 04:** Written rental agreement & handover checklist sign karke apna EV ride karein.\n\n` +
-        `*Data Privacy:* Sabhi uploaded KYC documents encrypted/private access-controlled storage mein rehte hain, sirf authorized staff ke liye.`,
+        `• **ID Proof:** Aadhaar Card & PAN Card\n` +
+        `• **Driving Licence:** Valid 2-Wheeler DL (EV category & motor rules ke according)\n` +
+        `• **Address Proof:** Current Delhi / Noida Address Proof (Rent Agreement / Utility Bill / Voter ID)\n` +
+        `• **Delivery App ID:** Active Zomato, Swiggy, Blinkit, Zepto ID (rider plans ke liye)`,
       highlights: [
         { label: "Core IDs", value: "Aadhaar + PAN + Address" },
         { label: "Driving Licence", value: "Category-Dependent" },
-        { label: "Confirmation SLA", value: "Within 24 Hours" },
       ],
       actions: [
         { label: "Start Booking Request →", href: "/rentals#book" },
-        { label: "View How It Works →", href: "/how-it-works" },
-        { label: "Privacy Policy →", href: "/privacy-policy" },
+        { label: "How It Works →", href: "/how-it-works" },
       ],
       followUps: [
-        "Kya bina driving licence ke EV mil sakti hai?",
-        "Noida Sector 65 aur Delhi NSP hub address kya hai?",
-        "Booking cancel karne par refund policy kya hai?",
+        "Booking ke 4 onboarding steps kya hain?",
+        "Noida aur Delhi hubs kaha hain?",
       ],
     }),
   },
@@ -841,39 +866,69 @@ const TOPICS: readonly KnowledgeTopic[] = [
       "battery range",
     ],
     priorityBoost: 3,
-    build: (ctx) => {
-      const modelLines = ctx.models
-        .map((m) => {
-          const specsText = m.specsVerified
-            ? `Range: ${m.rangeKm ?? "Verified"} km · Battery: ${m.batteryKwh ?? "Verified"} kWh · Top Speed: ${m.topSpeed ?? "Verified"} km/h · Charge: ${m.chargingHrs ?? "Verified"} hrs`
-            : "Verified battery, range & commercial tariff details hub onboarding / verification ke samay confirm hote hain";
-          return `• **${m.name}** (${m.category}): ${specsText}`;
-        })
+    build: (ctx, normalized) => {
+      const asksCharging = /\b(charge|charging|charger|battery)\b/.test(normalized);
+      const asksBreakdown = /\b(kharab|breakdown|problem|issue|repair|beech|raste|service|servicing|maintenance|puncture)\b/.test(normalized);
+
+      if (asksCharging && !asksBreakdown) {
+        return {
+          text:
+            `Haan, EV ko compatible charging setup se aasani se charge kiya ja sakta hai — handover ke samay hub team charger aur charging instructions share karti hai.`,
+          highlights: [
+            { label: "Charging", value: "Compatible Charger Included" },
+            { label: "Support", value: ctx.phone },
+          ],
+          actions: [
+            { label: "Browse Fleet →", href: "/fleet" },
+            { label: "Book EV →", href: "/rentals#book" },
+          ],
+          followUps: [
+            "Agar raste me scooter kharab ho jaye toh?",
+            "EV rental plans kaise book kare?",
+          ],
+        };
+      }
+
+      if (asksBreakdown) {
+        return {
+          text:
+            `Scheduled preventive maintenance hub par covered rehta hai. Agar beech raste koi problem aaye toh turant Aurum support team ko **${ctx.phone}** par call/WhatsApp karein — agreement ke mutaabik assistance provide ki jaati hai.`,
+          highlights: [
+            { label: "Support Line", value: ctx.phone },
+            { label: "Maintenance", value: "Hub Servicing Included" },
+          ],
+          actions: [
+            { label: "WhatsApp Support →", href: ctx.whatsappHref, external: true },
+            { label: "Service Hubs →", href: "/locations" },
+          ],
+          followUps: [
+            "EV ko charge kaise kiya jata hai?",
+            "Noida aur Delhi hub address kya hai?",
+          ],
+        };
+      }
+
+      const modelSummary = ctx.models
+        .map((m) =>
+          m.specsVerified
+            ? `• **${m.name}:** ${m.rangeKm ?? "Verified"} km · ${m.batteryKwh ?? "Verified"} kWh`
+            : `• **${m.name}:** Verified specs & rates onboarding par confirm hote hain`
+        )
         .join("\n");
 
       return {
-        text:
-          `Aurum Fleet ke electric two-wheelers urban commuting, high-uptime delivery, aur corporate operations ke liye structured hain:\n\n` +
-          `**Fleet Lineup Categories:**\n${modelLines}\n\n` +
-          `**Charging & Handover:**\n` +
-          `• EV ko compatible charging setup se aasani se charge kiya ja sakta hai. Handover ke samay hub team charger aur safe charging instructions detail mein samjhati hai.\n\n` +
-          `**Maintenance & Roadside/Breakdown Help:**\n` +
-          `• Har vehicle par scheduled preventive servicing aur maintenance cycle track hota hai.\n` +
-          `• Beech raste koi technical issue aane par aap seedha Aurum support team (**${ctx.phone}**) se contact kar sakte hain — active rental agreement ke mutaabik hub resolution aur assistance provide ki jaati hai.`,
+        text: `**Aurum Fleet Categories:**\n${modelSummary}\n\n• Charging instructions aur scheduled hub maintenance rental ke saath milte hain.`,
         highlights: [
           { label: "Categories", value: "Commuter · Delivery · Corporate" },
-          { label: "Preventive Care", value: "Hub Servicing Included" },
           { label: "Support Line", value: ctx.phone },
         ],
         actions: [
-          { label: "Browse Fleet Catalogue →", href: "/fleet" },
+          { label: "Browse Fleet →", href: "/fleet" },
           { label: "Book EV →", href: "/rentals#book" },
-          { label: "WhatsApp Support →", href: ctx.whatsappHref, external: true },
         ],
         followUps: [
-          "Kya rental ke dauran scooter change kar sakte hain?",
-          "Rental period khatam hone ke baad kya karna hota hai?",
-          "Required KYC documents kya hain?",
+          "Agar raste me scooter kharab ho jaye toh?",
+          "Rental ke liye KYC documents kya lagenge?",
         ],
       };
     },
@@ -907,26 +962,21 @@ const TOPICS: readonly KnowledgeTopic[] = [
     priorityBoost: 2,
     build: () => ({
       text:
-        `Enterprises, logistics operators aur B2B delivery teams ke liye **Aurum Business Fleet Solutions** available hain:\n\n` +
-        `**Key Corporate Benefits:**\n` +
-        `• **Bulk EV Deployment:** Delhi & Noida hubs par scalable multi-unit electric scooter allocation.\n` +
-        `• **Dedicated Account Support:** Operations team ke liye single point of coordination.\n` +
-        `• **Consolidated GST Invoicing:** Transparent monthly corporate billing aur statements.\n` +
-        `• **SLA Maintenance Support:** Preventive servicing aur priority turnaround.\n\n` +
-        `**Enterprise Onboarding (4 Steps):** Company details & fleet volume submit karein → Customized commercial proposal & SLA review → Corporate KYC & Master Fleet Agreement → Dedicated fleet deployment.`,
+        `**Aurum Business & Corporate EV Fleet:**\n` +
+        `• Bulk EV deployment (Delhi & Noida hubs)\n` +
+        `• Consolidated GST Invoicing & Dedicated Account Support\n` +
+        `• SLA Preventive Maintenance`,
       highlights: [
         { label: "Billing", value: "Consolidated GST Invoices" },
         { label: "Support", value: "Dedicated Account & SLA" },
-        { label: "Scale", value: "Bulk Hub Allocation" },
       ],
       actions: [
         { label: "Request Business Proposal →", href: "/business#proposal" },
         { label: "Explore Fleet →", href: "/fleet" },
       ],
       followUps: [
-        "Corporate fleet ke liye GST invoice kaise milti hai?",
-        "Aurum EV investment plans aur B2B leasing mein kya farq hai?",
-        "Contact details & office addresses batao",
+        "Business onboarding me kitna time lagta hai?",
+        "Contact details aur hub addresses batao",
       ],
     }),
   },
@@ -962,25 +1012,20 @@ const TOPICS: readonly KnowledgeTopic[] = [
     priorityBoost: 2,
     build: () => ({
       text:
-        `Aurum EV transparent aur written policies follow karta hai:\n\n` +
-        `• **Booking & Cancellation Policy:** Standard rider plans bina unnecessary long-term lock-in ke flexible hain. Vehicle handover aur activation se pehle booking cancel ki ja sakti hai — verified advance/deposit rental agreement ke hisaab se reconcile hota hai.\n` +
-        `• **Vehicle Return & Security Deposit Refund:** Rental complete hone par designated Aurum hub mein physical + battery return inspection checklist complete hoti hai. Security deposit (if applicable) return inspection ke baad aur due adjustments settle karke original payment source par refund hota hai.\n` +
-        `• **Rental Policy:** Har unit exclusively non-overlapping verified dates ke liye allocate hoti hai; valid KYC & agreement signing mandatory hai.\n` +
-        `• **Privacy & Data Security:** Private KYC docs strict access-control mein store hote hain aur kabhi public URLs par expose nahi hote; payment card credentials Aurum store nahi karta.`,
+        `• **Cancellation:** Vehicle handover se pehle booking cancel ki ja sakti hai (standard plans mein unnecessary lock-in nahi hai).\n` +
+        `• **Refund:** Security deposit (if applicable) return inspection checklist complete hone aur dues settlement ke baad original payment source par refund hota hai.\n` +
+        `• **Privacy:** KYC documents access-controlled storage mein secure rehte hain.`,
       highlights: [
         { label: "Pre-Handover Cancel", value: "Allowed before activation" },
         { label: "Deposit Settlement", value: "Post Hub Inspection" },
-        { label: "KYC Storage", value: "Private Access-Controlled" },
       ],
       actions: [
         { label: "Cancellation Policy →", href: "/cancellation-policy" },
         { label: "Refund Policy →", href: "/refund-policy" },
-        { label: "Rental Policy →", href: "/rental-policy" },
       ],
       followUps: [
-        "Rental period khatam hone par renewal kaise hota hai?",
         "KYC me kaunse documents lagte hain?",
-        "Investor disclosures kya hain?",
+        "Rental book kaise kare?",
       ],
     }),
   },
@@ -1011,25 +1056,18 @@ const TOPICS: readonly KnowledgeTopic[] = [
     ],
     build: () => ({
       text:
-        `Aap **Aurum EV Savings Calculator** (` +
-        `/#calculator` +
-        `) mein apni daily distance, local petrol rate, mileage aur EV parameters daal kar petrol scooter vs EV rental ka transparent monthly aur annual comparison dekh sakte hain.\n\n` +
-        `• **Zero-Tailpipe Impact:** Aurum electric two-wheelers urban delivery aur commuting se hone wale tailpipe emissions aur routine mechanical wear (jaise engine oil changes) ko kam karne mein madad karte hain.\n` +
-        `• **Verified Metrics Commitment:** Aurum operational aur sustainability figures sirf audited hub verification ke baad publish karta hai — bina kisi fake ya unverified claim ke.\n` +
-        `• **Insights Blog:** Delivery fleet economics, TCO comparison, preventive maintenance aur B2B fleet benefits par detailed articles [Insights & Blog](/blog) par available hain.`,
+        `Homepage par [Savings Calculator](/#calculator) use karke apni daily distance aur petrol rate ke hisaab se EV rental savings dekh sakte hain. Fleet articles [Insights & Blog](/blog) par available hain.`,
       highlights: [
-        { label: "Interactive Tool", value: "Fuel Savings Calculator" },
-        { label: "Blog Topics", value: "TCO · Fleet Ops · B2B" },
-        { label: "Emissions", value: "Zero-Tailpipe Electric" },
+        { label: "Tool", value: "Fuel Savings Calculator" },
+        { label: "Blog", value: "TCO · Fleet Ops" },
       ],
       actions: [
         { label: "Open Savings Calculator →", href: "/#calculator" },
         { label: "Read Insights & Blog →", href: "/blog" },
       ],
       followUps: [
-        "Delivery partners ke liye special EV plans kya hain?",
-        "Investment plans ka return kaise calculate hota hai?",
-        "Delhi aur Noida hubs ki location kya hai?",
+        "Delivery partners ke liye EV plans kya hain?",
+        "Investment plans batao",
       ],
     }),
   },
@@ -1131,10 +1169,12 @@ export function answerAurumQuestion(
     const primary = scoredTopics[0];
     const primaryResult = primary.topic.build(ctx, normalized);
 
+    const hasExplicitJoiner = /\b(and|aur|plus|also|with|saath)\b/.test(normalized);
     const secondary =
+      hasExplicitJoiner &&
       scoredTopics.length > 1 &&
-      scoredTopics[1].score >= 5 &&
-      scoredTopics[1].score >= primary.score * 0.68
+      scoredTopics[1].score >= 6 &&
+      scoredTopics[1].score >= primary.score * 0.72
         ? scoredTopics[1]
         : null;
 
@@ -1145,15 +1185,13 @@ export function answerAurumQuestion(
 
     if (secondary) {
       const secResult = secondary.topic.build(ctx, normalized);
-      reply += `\n\n---\n\n**${secondary.topic.title}:**\n${secResult.text}`;
+      reply += `\n\n**${secondary.topic.title}:**\n${secResult.text}`;
       matchedTopics.push(secondary.topic.id);
       for (const a of secResult.actions ?? []) {
         if (!actions.some((existing) => existing.href === a.href) && actions.length < 3) {
           actions.push(a);
         }
       }
-    } else if (faqHits.length > 0 && faqHits[0].score >= 5 && !reply.includes(faqHits[0].faq.answer)) {
-      reply += `\n\n**Related FAQ (${faqHits[0].faq.question}):**\n${faqHits[0].faq.answer}`;
     }
 
     return {

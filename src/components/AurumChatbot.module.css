@@ -141,16 +141,16 @@
 
 .headerShimmer {
   position: absolute;
-  inset: -30%;
-  width: 46%;
+  inset: -40%;
+  width: 38%;
   background: linear-gradient(
-    112deg,
+    115deg,
     transparent 15%,
-    rgba(255, 255, 255, 0.14) 48%,
-    rgba(252, 170, 48, 0.14) 55%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(252, 170, 48, 0.07) 55%,
     transparent 85%
   );
-  animation: chromeSweep 6.5s ease-in-out infinite;
+  animation: chromeSweep 7s ease-in-out infinite;
   pointer-events: none;
 }
 

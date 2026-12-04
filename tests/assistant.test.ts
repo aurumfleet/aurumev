@@ -31,6 +31,11 @@ describe("AURUM AI Concierge Knowledge Engine & API", () => {
     expect(res.reply).toContain("Netaji Subhash Place");
     expect(res.reply).toContain("+91 77799 90277");
     expect(res.reply).toContain("info@aurumfleets.com");
+
+    const noidaOnly = answerAurumQuestion("Noida office address kya hai?");
+    expect(noidaOnly.reply).toContain("Sector 65, Noida");
+    expect(noidaOnly.reply).not.toContain("Netaji Subhash Place");
+    expect(noidaOnly.reply.length).toBeLessThan(260);
   });
 
   it("computes exact tier details when asking about 10 EVs or 25 EVs investment", () => {
