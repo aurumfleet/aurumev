@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { ClickPulseEffect } from "@/components/ClickPulseEffect";
 import { AurumCustomCursor } from "@/components/AurumCustomCursor";
+import { RealisticSnowfallOverlay } from "@/components/RealisticSnowfallOverlay";
 import { getAppUrl } from "@/lib/app-url";
 import {
   buildOrganizationJsonLd,
@@ -138,6 +139,7 @@ export default function RootLayout({
           </Script>
         )}
         {children}
+        <RealisticSnowfallOverlay />
         <AurumCustomCursor />
         <ClickPulseEffect />
       </body>
