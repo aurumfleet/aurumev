@@ -40,12 +40,12 @@ describe("AURUM AI Concierge Knowledge Engine & API", () => {
 
   it("computes exact tier details when asking about 10 EVs or 25 EVs investment", () => {
     const res10 = answerAurumQuestion("10 EV invest karne me kitna paisa aur monthly rental milega?");
-    expect(res10.reply).toContain("₹7,00,000");
+    expect(res10.reply).toContain("₹7,35,000");
     expect(res10.reply).toContain("₹50,000");
     expect(res10.reply).toContain("₹24,00,000");
 
     const res25 = answerAurumQuestion("Tell me about the 25 EVs tier");
-    expect(res25.reply).toContain("₹17,50,000");
+    expect(res25.reply).toContain("₹18,37,500");
     expect(res25.reply).toContain("₹1,30,000");
     expect(res25.reply).toContain("₹62,40,000");
   });
@@ -92,7 +92,7 @@ describe("AURUM AI Concierge Knowledge Engine & API", () => {
     );
     expect(okRes.status).toBe(200);
     const body = (await okRes.json()) as { reply: string; quickActions: unknown[] };
-    expect(body.reply).toContain("₹70,000");
+    expect(body.reply).toContain("₹73,500");
     expect(body.reply).toContain("50 EVs");
     expect(body.quickActions.length).toBeGreaterThan(0);
   });

@@ -32,14 +32,14 @@ interface ChatMessage {
 
 const STARTER_PROMPTS = [
   "EV rent par kaise le sakte hain?",
-  "Investment plans (₹70k/EV) batao",
+  "Investment plans (₹70k + GST/EV) batao",
   "Noida aur Delhi hub address kya hai?",
   "KYC me kaunse documents chahiye?",
   "Who is the Founder of Aurum EV?",
   "B2B corporate fleet kaise milegi?",
 ] as const;
 
-const SESSION_STORAGE_KEY = "aurum_concierge_messages_v2";
+const SESSION_STORAGE_KEY = "aurum_concierge_messages_v3";
 
 function createWelcomeMessage(contact?: Partial<ContactSettings>): ChatMessage {
   const initial = answerAurumQuestion("hello", { contact });

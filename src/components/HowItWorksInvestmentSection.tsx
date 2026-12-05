@@ -23,7 +23,7 @@ import {
 
 const TIMELINE_LABELS = [
   { step: 1, label: "Choose Plan", Icon: Layers },
-  { step: 2, label: "₹70,000 / EV", Icon: IndianRupee },
+  { step: 2, label: `${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)} / EV`, Icon: IndianRupee },
   { step: 3, label: "Agreement", Icon: FileSignature },
   { step: 4, label: "48 Months", Icon: CalendarClock },
   { step: 5, label: "Monthly Rental", Icon: Wallet },

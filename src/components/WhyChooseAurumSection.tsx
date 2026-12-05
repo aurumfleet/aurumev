@@ -1,13 +1,17 @@
 "use client";
 
 import { RevealOnScroll } from "@/components/MotionPrimitives";
+import { INVESTMENT_MODEL_CONSTANTS, formatINR } from "@/data/investment-plans";
 
 const OVERVIEW_PANELS = [
   {
     index: "01",
     label: "Total Investment Per EV",
-    headline: "₹70,000",
-    lines: ["Investment: ₹66,500", "GST (5%): ₹3,500"],
+    headline: formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv),
+    lines: [
+      `Investment: ${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)}`,
+      `GST (5%): ${formatINR(INVESTMENT_MODEL_CONSTANTS.gstPerEv)}`,
+    ],
     tone: "chrome" as const,
   },
   {

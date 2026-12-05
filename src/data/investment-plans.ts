@@ -18,9 +18,9 @@ export interface ComputedInvestmentPlan extends DefinedPlanConfig {
 }
 
 export const INVESTMENT_MODEL_CONSTANTS = {
-  investmentPerEv: 66_500,
+  investmentPerEv: 70_000,
   gstPerEv: 3_500,
-  totalInvestmentPerEv: 70_000,
+  totalInvestmentPerEv: 73_500,
   gstLabel: "GST (5%)",
   agreementMonths: 48,
 } as const;

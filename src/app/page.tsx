@@ -77,7 +77,7 @@ export default async function HomePage() {
               Fleet Plan
             </span>
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-display font-semibold tracking-tight text-[#0F0F0F]">
-              <span>₹70,000 per EV</span>
+              <span>₹70,000 + 5% GST per EV</span>
               <span aria-hidden="true" className="text-[#FCAA30]">|</span>
               <span>4-Year Investment Plan</span>
               <span aria-hidden="true" className="text-[#FCAA30]">|</span>

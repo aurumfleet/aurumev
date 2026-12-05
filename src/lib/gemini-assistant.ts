@@ -174,7 +174,7 @@ function buildSystemInstruction(ctx: LiveKnowledgeContext | undefined): string {
     "=== COMMERCIAL EV INVESTMENT MODEL (48 MONTHS) ===",
     `- Per-EV Breakdown: Base ${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} + 5% GST ${formatINR(INVESTMENT_MODEL_CONSTANTS.gstPerEv)} = ${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)} per EV. Tenure: ${INVESTMENT_MODEL_CONSTANTS.agreementMonths} months.`,
     investmentTiersText,
-    "- 6-Step Investment Journey: Choose Plan -> ₹70,000/EV Capital -> Legal Agreement -> 48 Months Managed Operations -> Scheduled Monthly Rental -> Exit Choice.",
+    "- 6-Step Investment Journey: Choose Plan -> ₹73,500/EV Capital (₹70,000 + 5% GST ₹3,500) -> Legal Agreement -> 48 Months Managed Operations -> Scheduled Monthly Rental -> Exit Choice.",
     "",
     "=== BUSINESS / CORPORATE B2B FLEETS (/business) ===",
     "- Bulk EV deployment across hubs, Consolidated monthly GST invoicing, Dedicated account support, SLA maintenance support.",

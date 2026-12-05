@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Info } from "lucide-react";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
 import {
   ALL_COMPUTED_PLANS,
+  INVESTMENT_MODEL_CONSTANTS,
   formatINR,
   type DefinedEvPlanUnits,
 } from "@/data/investment-plans";
@@ -45,19 +46,19 @@ export function FleetTiersSchedule() {
                     <th className="px-4 py-4">
                       Investment
                       <span className="mt-0.5 block text-[9px] font-medium normal-case tracking-normal text-[#666666]">
-                        ₹66,500 per EV
+                        {formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} per EV
                       </span>
                     </th>
                     <th className="px-4 py-4">
                       GST 5%
                       <span className="mt-0.5 block text-[9px] font-medium normal-case tracking-normal text-[#666666]">
-                        ₹3,500 per EV
+                        {formatINR(INVESTMENT_MODEL_CONSTANTS.gstPerEv)} per EV
                       </span>
                     </th>
                     <th className="px-4 py-4">
                       Total Investment
                       <span className="mt-0.5 block text-[9px] font-medium normal-case tracking-normal text-[#666666]">
-                        ₹70,000 per EV
+                        {formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)} per EV
                       </span>
                     </th>
                     <th className="px-4 py-4">Per EV Rental</th>

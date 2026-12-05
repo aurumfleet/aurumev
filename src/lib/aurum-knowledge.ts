@@ -312,7 +312,7 @@ const TOPICS: readonly KnowledgeTopic[] = [
     build: (ctx) => ({
       text:
         `Namaste! Main **AURUM AI Concierge** hoon.\n\n` +
-        `Aap mujhse EV Rentals (Delhi & Noida), KYC Documents, Investment Plans (₹70,000/EV), Hubs, ya B2B Fleet ke baare mein seedha pooch sakte hain.`,
+        `Aap mujhse EV Rentals (Delhi & Noida), KYC Documents, Investment Plans (${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}/EV incl. GST), Hubs, ya B2B Fleet ke baare mein seedha pooch sakte hain.`,
       highlights: [
         { label: "Cities Active", value: "Delhi & Noida" },
         { label: "Support", value: ctx.phone },
@@ -323,7 +323,7 @@ const TOPICS: readonly KnowledgeTopic[] = [
       ],
       followUps: [
         "EV rent par kaise le sakte hain?",
-        "Investment plans (₹70k/EV) batao",
+        "Investment plans (₹70k + GST/EV) batao",
         "Noida aur Delhi office address kya hai?",
       ],
     }),
@@ -528,9 +528,10 @@ const TOPICS: readonly KnowledgeTopic[] = [
       "surplus",
       "paisa",
       "kitna",
+      "73k",
+      "73500",
       "70k",
       "70000",
-      "66500",
       "3500",
       "4300",
       "4600",
@@ -569,8 +570,8 @@ const TOPICS: readonly KnowledgeTopic[] = [
             `Yeh raha **${plan.evUnits} EV${plan.evUnits > 1 ? "s" : ""} Fleet Plan**${
               plan.highlightBadge ? ` (${plan.highlightBadge})` : ""
             } ka exact Aurum schedule:\n\n` +
-            `• **Base Investment (₹66,500 × ${plan.evUnits}):** ${formatINR(plan.investment)}\n` +
-            `• **GST (5% · ₹3,500 × ${plan.evUnits}):** ${formatINR(plan.gst)}\n` +
+            `• **Base Investment (${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} × ${plan.evUnits}):** ${formatINR(plan.investment)}\n` +
+            `• **GST (5% · ${formatINR(INVESTMENT_MODEL_CONSTANTS.gstPerEv)} × ${plan.evUnits}):** ${formatINR(plan.gst)}\n` +
             `• **Total Capital Outlay:** **${formatINR(plan.totalInvestment)}**\n` +
             `• **Monthly Rental Rate / EV:** ${formatINR(plan.rentalPerEvMonthly)}/EV\n` +
             `• **Scheduled Monthly Rental Payout:** **${formatINR(plan.monthlyRental)} / month**\n` +
@@ -616,10 +617,10 @@ const TOPICS: readonly KnowledgeTopic[] = [
           `• GST (5%): **${formatINR(INVESTMENT_MODEL_CONSTANTS.gstPerEv)}**\n` +
           `• Total Investment per EV: **${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}**\n\n` +
           `**5 Defined Fleet Tiers (2 to 50 EVs):**\n${tierLines}\n\n` +
-          `**6-Step Journey:** Choose Plan → ₹70,000/EV Capital → Legal Agreement → 48 Months Managed Operations (procurement, rider allocation & hub servicing by Aurum) → Scheduled Monthly Rental → Exit Choice.\n\n` +
+          `**6-Step Journey:** Choose Plan → ${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}/EV Capital (${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} + 5% GST) → Legal Agreement → 48 Months Managed Operations (procurement, rider allocation & hub servicing by Aurum) → Scheduled Monthly Rental → Exit Choice.\n\n` +
           `*Disclaimer:* Figures informational illustrations hain; guaranteed return nahi hain. Formal agreements aur due diligence mandatory hain.`,
         highlights: [
-          { label: "Per EV (incl. GST)", value: "₹70,000" },
+          { label: "Per EV (incl. GST)", value: formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv) },
           { label: "Monthly / EV", value: "₹4,300 – ₹5,500" },
           { label: "Tenure", value: "48 Months" },
         ],
@@ -1106,7 +1107,7 @@ export function answerAurumQuestion(
   if (!normalized) {
     return {
       reply:
-        "Please apna sawaal likhein — jaise EV rental plans, Delhi/Noida office address, KYC documents, B2B fleet, ya ₹70,000/EV investment tiers!",
+        `Please apna sawaal likhein — jaise EV rental plans, Delhi/Noida office address, KYC documents, B2B fleet, ya ${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}/EV (${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} + 5% GST) investment tiers!`,
       highlights: [
         { label: "Cities", value: "Delhi & Noida" },
         { label: "Support", value: ctx.phone },
@@ -1239,7 +1240,7 @@ export function answerAurumQuestion(
       `Is sawaal par exact detail dene ke liye aap seedha **Aurum Fleet Solutions** team se baat kar sakte hain, ya neeche diye sections mein se kisi topic par pooch sakte hain:\n\n` +
       `• **EV Scooter Rentals (Delhi & Noida):** Daily, Weekly & Monthly plans, bina vehicle purchase ke — [Apply here](/rentals#book)\n` +
       `• **Delivery Partners:** Zomato, Swiggy, Blinkit, Zepto, Rapido, Porter etc. ke liye rider plans & KYC list\n` +
-      `• **EV Investment Model:** ₹70,000/EV (incl. 5% GST), 2–50 EVs tiers, 48-month lease framework\n` +
+      `• **EV Investment Model:** ${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}/EV (${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} + 5% GST), 2–50 EVs tiers, 48-month lease framework\n` +
       `• **Business Fleets:** Bulk B2B electric scooters with consolidated GST invoicing\n` +
       `• **Direct Helpline:** **${ctx.phone}** (${ctx.hours}) | **${ctx.email}**`,
     highlights: [
@@ -1254,7 +1255,7 @@ export function answerAurumQuestion(
     ],
     followUps: [
       "EV scooter rent par lene ke liye kya documents chahiye?",
-      "₹70,000 per EV investment plan samjhao",
+      `${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)} (${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} + GST) per EV investment plan samjhao`,
       "Noida Sector 65 aur Delhi NSP hub address batao",
     ],
     matchedTopics: ["directory-fallback"],
