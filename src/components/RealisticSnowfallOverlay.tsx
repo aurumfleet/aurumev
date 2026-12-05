@@ -1,10 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX, Wind } from "lucide-react";
-import { WinterWindAudioEngine } from "@/lib/winter-wind-audio";
-
-const WIND_MUTE_STORAGE_KEY = "aurum_wind_sound_muted";
+import { useEffect, useRef } from "react";
 
 interface SnowParticle {
   x: number;
@@ -187,11 +183,6 @@ function createSnowParticle(
 
 export function RealisticSnowfallOverlay() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const audioRef = useRef<WinterWindAudioEngine | null>(null);
-  const pillBarsRef = useRef<HTMLSpanElement>(null);
-  const soundButtonRef = useRef<HTMLButtonElement>(null);
-  const [soundActive, setSoundActive] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -202,43 +193,7 @@ export function RealisticSnowfallOverlay() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    setReducedMotion(prefersReducedMotion);
     const sprites = createRealisticSprites();
-
-    if (!prefersReducedMotion && !audioRef.current) {
-      audioRef.current = new WinterWindAudioEngine();
-    }
-
-    const isExplicitlyMuted = () => {
-      try {
-        return window.sessionStorage.getItem(WIND_MUTE_STORAGE_KEY) === "1";
-      } catch {
-        return false;
-      }
-    };
-
-    // Browser autoplay policy requires first user gesture before resuming AudioContext
-    const unlockOnFirstGesture = async (e: Event) => {
-      if (prefersReducedMotion || !audioRef.current || isExplicitlyMuted()) return;
-      if (
-        soundButtonRef.current &&
-        e.target instanceof Node &&
-        soundButtonRef.current.contains(e.target)
-      ) {
-        return;
-      }
-      const ok = await audioRef.current.enable();
-      if (ok) {
-        setSoundActive(true);
-        window.removeEventListener("pointerdown", unlockOnFirstGesture);
-        window.removeEventListener("keydown", unlockOnFirstGesture);
-      }
-    };
-
-    if (!prefersReducedMotion && !isExplicitlyMuted()) {
-      window.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
-      window.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
-    }
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -793,12 +748,6 @@ export function RealisticSnowfallOverlay() {
       }
 
       applyWindFlowToPage(elapsed, windX, gustStrength);
-      audioRef.current?.updateWind(gustStrength, windX, elapsed);
-
-      if (pillBarsRef.current) {
-        const intensityScale = (0.45 + gustStrength * 0.95).toFixed(2);
-        pillBarsRef.current.style.setProperty("--wg", intensityScale);
-      }
 
       if (!prefersReducedMotion) {
         rafId = window.requestAnimationFrame(frame);
@@ -815,114 +764,25 @@ export function RealisticSnowfallOverlay() {
       window.clearInterval(rescanInterval);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerdown", unlockOnFirstGesture);
-      window.removeEventListener("keydown", unlockOnFirstGesture);
       document.removeEventListener("mouseleave", onPointerLeave);
       if (rafId) window.cancelAnimationFrame(rafId);
       clearWindTransforms();
-      audioRef.current?.destroy();
-      audioRef.current = null;
     };
   }, []);
 
-  async function toggleWindSound() {
-    if (reducedMotion) return;
-    if (!audioRef.current) {
-      audioRef.current = new WinterWindAudioEngine();
-    }
-
-    if (soundActive) {
-      audioRef.current.disable();
-      setSoundActive(false);
-      try {
-        window.sessionStorage.setItem(WIND_MUTE_STORAGE_KEY, "1");
-      } catch {
-        // Ignore storage error
-      }
-      return;
-    }
-
-    try {
-      window.sessionStorage.removeItem(WIND_MUTE_STORAGE_KEY);
-    } catch {
-      // Ignore storage error
-    }
-    const ok = await audioRef.current.enable();
-    setSoundActive(ok);
-  }
-
   return (
-    <>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[38] overflow-hidden"
+    >
       <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[38] overflow-hidden"
-      >
-        <div
-          className="pointer-events-none fixed inset-0"
-          style={{
-            boxShadow:
-              "inset 0 0 80px rgba(186, 222, 255, 0.16), inset 0 -22px 46px rgba(140, 194, 245, 0.14)",
-          }}
-        />
-        <canvas ref={canvasRef} className="pointer-events-none block h-full w-full" />
-      </div>
-
-      {!reducedMotion && (
-        <div className="fixed bottom-24 left-4 z-40 md:bottom-7 md:left-7">
-          <button
-            ref={soundButtonRef}
-            type="button"
-            onClick={toggleWindSound}
-            aria-pressed={soundActive}
-            aria-label={
-              soundActive ? "Mute winter wind sound effects" : "Enable winter wind sound effects"
-            }
-            title={soundActive ? "Mute Wind Sound" : "Play Winter Wind Sound"}
-            className="group flex items-center gap-2 rounded-full border border-white/80 bg-[#0F131A]/80 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.28),inset_0_1px_1px_rgba(255,255,255,0.35)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FCAA30]/80 active:scale-95"
-          >
-            <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full ${
-                soundActive
-                  ? "bg-gradient-to-br from-[#38BDF8] to-[#0667F4] text-white shadow-[0_0_14px_rgba(56,189,248,0.5)]"
-                  : "bg-white/10 text-[#CBD5E1]"
-              }`}
-            >
-              {soundActive ? (
-                <Volume2 className="h-3.5 w-3.5" />
-              ) : (
-                <VolumeX className="h-3.5 w-3.5" />
-              )}
-            </span>
-
-            <span className="hidden items-center gap-1.5 sm:inline-flex">
-              <Wind className="h-3.5 w-3.5 text-[#7DD3FC]" />
-              <span>{soundActive ? "Blizzard Audio" : "Wind Sound"}</span>
-            </span>
-
-            {soundActive && (
-              <span
-                ref={pillBarsRef}
-                aria-hidden="true"
-                style={{ "--wg": "1" } as React.CSSProperties}
-                className="flex h-3.5 items-end gap-0.5"
-              >
-                <span
-                  className="w-0.5 rounded-full bg-[#7DD3FC] transition-transform duration-150"
-                  style={{ height: "100%", transform: "scaleY(calc(0.45 * var(--wg)))" }}
-                />
-                <span
-                  className="w-0.5 rounded-full bg-[#FCAA30] transition-transform duration-150"
-                  style={{ height: "100%", transform: "scaleY(calc(0.82 * var(--wg)))" }}
-                />
-                <span
-                  className="w-0.5 rounded-full bg-white transition-transform duration-150"
-                  style={{ height: "100%", transform: "scaleY(calc(0.6 * var(--wg)))" }}
-                />
-              </span>
-            )}
-          </button>
-        </div>
-      )}
-    </>
+        className="pointer-events-none fixed inset-0"
+        style={{
+          boxShadow:
+            "inset 0 0 80px rgba(186, 222, 255, 0.16), inset 0 -22px 46px rgba(140, 194, 245, 0.14)",
+        }}
+      />
+      <canvas ref={canvasRef} className="pointer-events-none block h-full w-full" />
+    </div>
   );
 }
