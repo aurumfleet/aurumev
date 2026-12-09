@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ECOSYSTEM_PARTNERS, type EcosystemPartner } from "@/data/partners";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
+import SoftAurora from "@/components/SoftAurora";
 
 interface CardPhysics {
   tx: number;
@@ -416,6 +417,26 @@ export function PartnersHolographicSection() {
           background:
             "radial-gradient(ellipse 75% 55% at 50% 0%, rgba(252,170,48,0.06) 0%, transparent 65%), radial-gradient(ellipse 65% 45% at 50% 100%, rgba(148,163,184,0.09) 0%, transparent 70%)",
         }}
+      />
+
+      {/* Interactive Light-Mode WebGL2 SoftAurora Backdrop */}
+      <SoftAurora
+        lightMode={true}
+        color1="#FCAA30"
+        color2="#3B82F6"
+        spectrum={0.28}
+        speed={0.48}
+        scale={1.55}
+        brightness={0.9}
+        bandHeight={0.52}
+        bandSpread={0.78}
+        tilt={4}
+        opacity={0.26}
+        enableMouseInteraction={true}
+        mouseInfluence={0.2}
+        clickPulse={true}
+        intro={true}
+        className="pointer-events-none !absolute inset-0 z-0"
       />
 
       {/* Top & bottom hairline metallic dividers */}

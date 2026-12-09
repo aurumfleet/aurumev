@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { trackAnalyticsEvent } from "@/lib/analytics";
-import { HeroInteractiveBackground } from "./HeroInteractiveBackground";
 import { HeroFloatingShardsBackdrop } from "./HeroFloatingShardsBackdrop";
 import HoloMosaic from "./HoloMosaic";
 
@@ -354,9 +353,6 @@ export function HeroShowcase() {
 
       {/* Floating Beveled 3D Triangular Prism Shards (HyperFrames-inspired entry stream) */}
       <HeroFloatingShardsBackdrop />
-
-      {/* Live Cursor-Reactive Aurum Gold & Chrome Energy Constellation */}
-      <HeroInteractiveBackground pointerRef={pointer} />
 
       {/* Pointer-Tracked Champagne Optical Glow */}
       <div

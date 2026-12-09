@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { ArrowRight, Building2, MapPin, ShieldCheck } from "lucide-react";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
+import SoftAurora from "@/components/SoftAurora";
 import styles from "./FoundersSection.module.css";
 
 interface FounderProfile {
@@ -88,6 +89,25 @@ function FounderCard({ founder }: { founder: FounderProfile }) {
         className="group relative rounded-[2rem] bg-[linear-gradient(135deg,rgba(255,255,255,0.72)_0%,rgba(148,163,184,0.28)_34%,rgba(252,170,48,0.55)_72%,rgba(203,213,225,0.42)_100%)] p-[1.5px] shadow-[0_22px_54px_rgba(15,15,15,0.18)] transition-all duration-300 hover:-translate-y-1"
       >
         <div className="relative flex flex-col justify-between overflow-hidden rounded-[calc(2rem-1.5px)] bg-[linear-gradient(145deg,#23262B_0%,#131518_56%,#0A0B0D_100%)] p-6 text-white sm:p-8 lg:p-10">
+          {/* Interactive Gold & Platinum WebGL2 SoftAurora Backdrop */}
+          <SoftAurora
+            color1="#FCAA30"
+            color2="#E2E8F0"
+            spectrum={0.2}
+            speed={0.52}
+            scale={1.45}
+            brightness={0.88}
+            bandHeight={0.5}
+            bandSpread={0.82}
+            tilt={-7}
+            opacity={0.36}
+            enableMouseInteraction={true}
+            mouseInfluence={0.22}
+            clickPulse={true}
+            intro={true}
+            className="pointer-events-none !absolute inset-0 z-0"
+          />
+
           {/* Card-level Cursor Spotlight */}
           <div
             ref={cardGlowRef}
