@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { InvestorEnquiryForm } from "@/components/InvestorEnquiryForm";
 import { InvestmentCalculatorGlass } from "@/components/InvestmentCalculatorGlass";
 import { FleetTiersSchedule } from "@/components/FleetTiersSchedule";
+import HoloMosaic from "@/components/HoloMosaic";
 import {
   INVESTMENT_MODEL_CONSTANTS,
   formatINR,
@@ -57,8 +58,35 @@ export default async function InvestPage({
       <Navbar />
       <main className="flex-1">
         {/* Hero Banner */}
-        <section className="bg-[#0F0F0F] py-16 text-white sm:py-24">
-          <div className="aurum-container max-w-4xl">
+        <section className="relative overflow-hidden bg-[#0F0F0F] py-16 text-white sm:py-24">
+          <HoloMosaic
+            aria-hidden="true"
+            color="#0e0f13"
+            metalColor="#e8ebf1"
+            spectrum="warm"
+            tileSize={1}
+            gap={0.08}
+            scatter={0.3}
+            tilt={0.35}
+            saturation={0.2}
+            intensity={1.15}
+            ripple={0.6}
+            glitter={0.85}
+            sheen={0.8}
+            grain={0.07}
+            speed={0.5}
+            fade={0.4}
+            opacity={0.7}
+            intro={true}
+            mouseInteraction={true}
+            flipOnClick={true}
+            className="pointer-events-none !absolute inset-0 z-0"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#0F0F0F]/80 via-[#0F0F0F]/50 to-transparent"
+          />
+          <div className="aurum-container relative z-10 max-w-4xl">
             <span className="inline-block rounded-full bg-[#1F1F1F] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#FCAA30]">
               Fleet Partnerships &amp; Investment Opportunities
             </span>

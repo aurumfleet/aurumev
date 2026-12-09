@@ -7,6 +7,7 @@ import { ArrowUpRight, ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-re
 import type { ContactSettings } from "@/lib/settings";
 import { AurumChatbot } from "./AurumChatbot";
 import { WhatsAppButton } from "./WhatsAppButton";
+import HoloMosaic from "./HoloMosaic";
 
 const FOOTER_GROUPS = [
   {
@@ -71,6 +72,37 @@ export function FooterClient({ contact }: { contact: ContactSettings }) {
           className="group relative mb-14 rounded-[2rem] bg-[linear-gradient(135deg,rgba(255,255,255,0.68)_0%,rgba(148,163,184,0.26)_24%,rgba(255,255,255,0.82)_48%,rgba(252,170,48,0.45)_74%,rgba(203,213,225,0.38)_100%)] p-[1.5px] shadow-[0_28px_80px_rgba(0,0,0,0.68)]"
         >
           <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[calc(2rem-1.5px)] bg-[linear-gradient(145deg,#25282E_0%,#14161A_42%,#0A0B0E_78%,#1C1F24_100%)] p-7 sm:flex-row sm:items-center sm:p-10 lg:px-12 lg:py-11">
+            {/* Interactive WebGL2 Holographic Mosaic */}
+            <HoloMosaic
+              aria-hidden="true"
+              color="#0c0e12"
+              metalColor="#f5cf7e"
+              spectrum="warm"
+              tileSize={0.85}
+              gap={0.08}
+              scatter={0.3}
+              tilt={0.35}
+              saturation={0.2}
+              intensity={1.1}
+              ripple={0.6}
+              glitter={0.8}
+              sheen={0.85}
+              grain={0.06}
+              speed={0.48}
+              fade={0.32}
+              opacity={0.5}
+              intro={true}
+              mouseInteraction={true}
+              flipOnClick={true}
+              className="pointer-events-none !absolute inset-0 z-0"
+            />
+
+            {/* Soft Left-Side Text Legibility Scrim */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#0C0E12]/65 via-[#0C0E12]/30 to-transparent"
+            />
+
             {/* Top Specular Chrome Horizon Edge */}
             <div
               aria-hidden="true"

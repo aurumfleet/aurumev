@@ -6,8 +6,8 @@ import { useState, useEffect, useRef, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { HeroInteractiveBackground } from "./HeroInteractiveBackground";
-import { TriangleAssemblyCanvas } from "./TriangleAssemblyCanvas";
 import { HeroFloatingShardsBackdrop } from "./HeroFloatingShardsBackdrop";
+import HoloMosaic from "./HoloMosaic";
 
 interface HeroScene {
   id: string;
@@ -296,6 +296,36 @@ export function HeroShowcase() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_72%_40%,#101115_0%,#070709_48%,#040405_100%)]"
       />
 
+      {/* Interactive WebGL2 Holographic Mosaic Backdrop */}
+      <HoloMosaic
+        aria-hidden="true"
+        color="#07080b"
+        metalColor="#e8ebf1"
+        spectrum="warm"
+        tileSize={1.1}
+        gap={0.07}
+        roundness={0.15}
+        bevel={0.35}
+        scatter={0.3}
+        tilt={0.35}
+        swirl={1}
+        ripple={0.6}
+        bands={1.3}
+        softness={0.5}
+        intensity={1.05}
+        saturation={0.18}
+        glitter={0.75}
+        sheen={0.75}
+        grain={0.05}
+        speed={0.45}
+        fade={0.35}
+        opacity={0.42}
+        intro={true}
+        mouseInteraction={true}
+        flipOnClick={true}
+        className="pointer-events-none !absolute inset-0 z-[2]"
+      />
+
       {/* Subtle Architectural Perspective Grid Floor */}
       <div
         aria-hidden="true"
@@ -452,7 +482,7 @@ export function HeroShowcase() {
                 );
               })}
 
-              {/* Persistent Front Stage Frame: seamless prev->next triangular shard assembly + constant optical flow */}
+              {/* Persistent Front Stage Frame: smooth image crossfade */}
               <div
                 style={{
                   transform: "translate3d(0, 0, 20px) scale(1) rotateY(0deg)",
@@ -462,20 +492,19 @@ export function HeroShowcase() {
                 className="absolute inset-0 rounded-[2rem] bg-[linear-gradient(135deg,rgba(255,255,255,0.68)_0%,rgba(148,163,184,0.25)_26%,rgba(255,255,255,0.8)_50%,rgba(252,170,48,0.62)_76%,rgba(203,213,225,0.4)_100%)] p-[1.5px] shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
               >
                 <div className="relative h-full w-full overflow-hidden rounded-[calc(2rem-1.5px)] bg-[#090A0D]">
-                  <Image
-                    src={current.image}
-                    alt={current.alt}
-                    fill
-                    priority
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 90vw, 48vw"
-                  />
-
-                  <TriangleAssemblyCanvas
-                    imageSrc={current.image}
-                    cols={9}
-                    pointerRef={pointer}
-                  />
+                  {HERO_SCENES.map((scene, idx) => (
+                    <Image
+                      key={scene.id}
+                      src={scene.image}
+                      alt={scene.alt}
+                      fill
+                      priority={idx === 0}
+                      className={`object-cover object-center transition-all duration-700 ease-out ${
+                        idx === activeIdx ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                      }`}
+                      sizes="(max-width: 1024px) 90vw, 48vw"
+                    />
+                  ))}
 
                   <div
                     aria-hidden="true"
@@ -597,10 +626,6 @@ export function HeroShowcase() {
                   sizes="100vw"
                 />
               ))}
-              <TriangleAssemblyCanvas
-                imageSrc={current.image}
-                cols={6}
-              />
               <div className="absolute inset-0 z-[16] bg-gradient-to-t from-black/65 via-transparent to-transparent" />
               <div className="absolute inset-x-3 bottom-3 z-30 flex items-center justify-between gap-2">
                 <span className="rounded-full bg-black/65 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
