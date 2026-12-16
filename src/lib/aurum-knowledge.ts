@@ -8,6 +8,7 @@ import {
   type DefinedEvPlanUnits,
 } from "@/data/investment-plans";
 import { ECOSYSTEM_PARTNERS } from "@/data/partners";
+import { FRANCHISE_AT_A_GLANCE, FRANCHISE_PLANS } from "@/data/franchise-plans";
 import type { ContactSettings } from "@/lib/settings";
 
 const FALLBACK_CONTACT_SETTINGS: ContactSettings = {
@@ -756,6 +757,55 @@ const TOPICS: readonly KnowledgeTopic[] = [
         followUps: [
           "Delivery KYC me kaunse documents chahiye?",
           "Rental booking ke 3–4 steps kya hain?",
+        ],
+      };
+    },
+  },
+  {
+    id: "franchise-model",
+    title: "Aurum EV City Franchise & Authorized Hub Model",
+    keywords: [
+      "franchise",
+      "frenchise",
+      "fofo",
+      "dealership",
+      "dealer",
+      "partner hub",
+      "city hub",
+      "hub kholna",
+      "agency",
+      "territory",
+    ],
+    phrases: [
+      "franchise model",
+      "how to open franchise",
+      "franchise kaise le",
+      "aurum franchise",
+      "city hub partner",
+      "hub partnership",
+    ],
+    priorityBoost: 3,
+    build: () => {
+      const planLines = FRANCHISE_PLANS.map(
+        (p) =>
+          `• **${p.evUnits} EV Fleet Plan:** Vehicle Value ${formatINR(p.vehicleValue)} + Setup Cost ${formatINR(p.setupCost)} = Total ${formatINR(p.totalPlanValue)} | Monthly Rental **${formatINR(p.monthlyRental)}** (${formatINR(p.rentalPerEv)}/EV) | ${FRANCHISE_AT_A_GLANCE.tenureYears}-Year ROI **≈ ${p.fiveYearRoiPercent}%**`
+      ).join("\n");
+      return {
+        text:
+          `Aurum Fleet Solutions Pvt Ltd **Franchise Plan** (Aurum Rate/EV: ${formatINR(FRANCHISE_AT_A_GLANCE.aurumRatePerEv)}, options: ${FRANCHISE_AT_A_GLANCE.fleetOptionsLabel}):\n\n` +
+          `${planLines}`,
+        highlights: [
+          { label: "Aurum Rate / EV", value: formatINR(FRANCHISE_AT_A_GLANCE.aurumRatePerEv) },
+          { label: "Rental / EV", value: FRANCHISE_AT_A_GLANCE.rentalRangeLabel },
+          { label: "5 Years ROI", value: "≈ 273% – 377%" },
+        ],
+        actions: [
+          { label: "View Franchise Plans →", href: "/#franchise" },
+          { label: "Message Partnerships Team →", href: "/contact" },
+        ],
+        followUps: [
+          "50 EV Franchise Plan me total value aur monthly rental kitni hai?",
+          "Noida aur Delhi hubs kaha hain?",
         ],
       };
     },

@@ -8,6 +8,7 @@ import { AboutAurumSection } from "@/components/AboutAurumSection";
 import { FoundersSection } from "@/components/FoundersSection";
 import { PartnersHolographicSection } from "@/components/PartnersHolographicSection";
 import { WhyChooseAurumSection } from "@/components/WhyChooseAurumSection";
+import { FranchiseSection } from "@/components/FranchiseSection";
 import { RiderStoriesSection } from "@/components/RiderStoriesSection";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 import { query } from "@/lib/db";
@@ -103,6 +104,9 @@ export default async function HomePage() {
 
         {/* SECTION 05 – WHY CHOOSE AURUM */}
         <WhyChooseAurumSection />
+
+        {/* SECTION 06 – AURUM HUB FRANCHISE MODEL */}
+        <FranchiseSection />
 
         {/* 6. SUSTAINABILITY & VERIFIED TESTIMONIALS */}
         <section className="border-t border-[#EBEBEB] bg-[#F4F4F4] py-16">

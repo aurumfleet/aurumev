@@ -15,6 +15,7 @@ const PRIMARY_LINKS = [
 ];
 
 const MORE_LINKS = [
+  { href: "/#franchise", label: "Franchise", desc: "Launch an Aurum EV city hub" },
   { href: "/about", label: "About Us", desc: "Aurum Fleet Solutions Pvt Ltd" },
   { href: "/how-it-works", label: "How It Works", desc: "Simple 6-step EV investment flow" },
   { href: "/faq", label: "FAQs", desc: "Answers on rentals & plans" },
