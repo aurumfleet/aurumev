@@ -14,6 +14,7 @@ const PUBLIC_STATIC_ROUTES: Array<{
   { path: "/rentals", changeFrequency: "weekly", priority: 0.9 },
   { path: "/riders", changeFrequency: "weekly", priority: 0.9 },
   { path: "/business", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/franchise", changeFrequency: "weekly", priority: 0.9 },
   { path: "/fleet", changeFrequency: "weekly", priority: 0.85 },
   { path: "/locations", changeFrequency: "monthly", priority: 0.85 },
   { path: "/invest", changeFrequency: "monthly", priority: 0.8 },

@@ -24,6 +24,10 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 const appUrl = getAppUrl();
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
+const bingSiteVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
@@ -32,17 +36,33 @@ export const metadata: Metadata = {
     template: "%s | AURUM EV",
   },
   description:
-    "Affordable, reliable, and flexible electric two-wheeler rental solutions for delivery partners, individuals, and businesses by Aurum Fleet Solutions Pvt Ltd.",
+    "Affordable, reliable, and flexible electric two-wheeler rental solutions for delivery partners, individuals, franchises, and businesses by Aurum Fleet Solutions Pvt Ltd.",
   keywords: [
+    "AURUM EV",
+    "Aurum Fleet",
+    "Aurum Fleet Solutions",
+    "Aurum Fleet Solutions Pvt Ltd",
     "Electric scooter rental",
+    "EV scooter rental Delhi",
+    "EV scooter rental Noida",
+    "Sector 65 Noida EV hub",
+    "Netaji Subhash Place Delhi EV hub",
     "EV rental for delivery partners",
-    "Electric scooter rental for businesses",
-    "Monthly EV rental",
-    "Electric two-wheeler fleet solutions",
-    "EV fleet management",
-    "Delhi EV rental",
-    "Noida EV rental",
+    "Blinkit Zomato Swiggy EV scooter rent",
+    "EV fleet investment India",
+    "Aurum EV franchise",
+    "Electric scooter franchise India",
   ],
+  ...(googleSiteVerification || bingSiteVerification
+    ? {
+        verification: {
+          ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
+          ...(bingSiteVerification
+            ? { other: { "msvalidate.01": bingSiteVerification } }
+            : {}),
+        },
+      }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -111,7 +131,7 @@ export default function RootLayout({
   const webSiteJsonLd = buildWebSiteJsonLd(appUrl);
 
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${plusJakarta.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         <script
           type="application/ld+json"

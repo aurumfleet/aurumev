@@ -13,7 +13,12 @@ import {
   type DefinedEvPlanUnits,
 } from "@/data/investment-plans";
 import { getAppUrl } from "@/lib/app-url";
-import { buildBreadcrumbJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildMobilityServicesJsonLd,
+  buildPageMetadata,
+  safeJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Investment | EV Fleet Opportunities & Calculator",
@@ -44,16 +49,22 @@ export default async function InvestPage({
 }) {
   const sp = await searchParams;
   const initialUnits = parsePlanUnits(sp.units);
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getAppUrl(), [
+  const appUrl = getAppUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(appUrl, [
     { name: "Home", path: "/" },
     { name: "Invest", path: "/invest" },
   ]);
+  const mobilityServicesJsonLd = buildMobilityServicesJsonLd(appUrl);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F4F4]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(mobilityServicesJsonLd) }}
       />
       <Navbar />
       <main className="flex-1">

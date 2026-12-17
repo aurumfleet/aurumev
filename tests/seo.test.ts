@@ -9,7 +9,9 @@ import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
+  buildFranchiseFaqJsonLd,
   buildLocalBusinessJsonLd,
+  buildMobilityServicesJsonLd,
   buildOrganizationJsonLd,
   buildPageMetadata,
   buildWebSiteJsonLd,
@@ -27,6 +29,7 @@ describe("AURUM EV SEO Foundations", () => {
   it("configures robots.txt rules and sitemap reference", () => {
     const res = robots();
     expect(res.sitemap).toMatch(/\/sitemap\.xml$/);
+    expect(res.host).toBeDefined();
     const rules = Array.isArray(res.rules) ? res.rules : [res.rules];
     expect(rules[0]?.allow).toBe("/");
     expect(rules[0]?.disallow).toEqual(
@@ -40,6 +43,7 @@ describe("AURUM EV SEO Foundations", () => {
 
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.some((u) => u.endsWith("/rentals"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/franchise"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/locations"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/privacy-policy"))).toBe(true);
 
@@ -108,6 +112,14 @@ describe("AURUM EV SEO Foundations", () => {
     expect(breadcrumbs.itemListElement).toHaveLength(2);
     expect(post["@type"]).toBe("BlogPosting");
 
+    const services = buildMobilityServicesJsonLd(appUrl);
+    const franchiseFaqs = buildFranchiseFaqJsonLd();
+    expect(services["@type"]).toBe("Service");
+    expect(services.hasOfferCatalog.itemListElement.length).toBeGreaterThanOrEqual(4);
+    expect(franchiseFaqs["@type"]).toBe("FAQPage");
+    expect(franchiseFaqs.mainEntity.length).toBeGreaterThanOrEqual(3);
+    expect(safeJsonLd(services)).not.toContain("aggregateRating");
+
     const serializedFaq = safeJsonLd(faqs);
     expect(serializedFaq).not.toContain("<script>");
     expect(serializedFaq).toContain("\\u003cscript>");
@@ -132,7 +144,7 @@ describe("AURUM EV SEO Foundations", () => {
     };
     walk(appDir);
 
-    expect(pageFiles.length).toBe(19);
+    expect(pageFiles.length).toBe(20);
     for (const file of pageFiles) {
       const content = fs.readFileSync(file, "utf8");
       expect(content).toMatch(/export (const metadata|async function generateMetadata)/);
@@ -144,5 +156,7 @@ describe("AURUM EV SEO Foundations", () => {
       "utf8"
     );
     expect(middlewareSource).toContain('"/terms-and-conditions"');
+    expect(middlewareSource).toContain('"/franchise"');
+    expect(middlewareSource).toContain('"/llms.txt"');
   });
 });

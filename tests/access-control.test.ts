@@ -161,6 +161,7 @@ describe("Broken Access Control & Deny-by-Default Regression Suite", () => {
       const publicChecks: Array<[string, string]> = [
         ["GET", "/"],
         ["GET", "/invest"],
+        ["GET", "/franchise"],
         ["GET", "/blog/ev-fleet-launch"],
         ["GET", "/api/health"],
         ["GET", "/api/public/catalog"],

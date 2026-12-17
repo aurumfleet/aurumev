@@ -11,11 +11,13 @@ import {
   Coins,
   MapPin,
   MessageCircle,
+  RotateCw,
   Send,
   TrendingUp,
   Wrench,
 } from "lucide-react";
 import { RevealOnScroll } from "./MotionPrimitives";
+import FlipCard from "./FlipCard";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { formatINR } from "@/data/investment-plans";
 import {
@@ -49,7 +51,7 @@ const PLAN_OPTIONS: readonly PlanOptionValue[] = [
   "Custom City Hub Discussion",
 ] as const;
 
-export function FranchiseSection() {
+export function FranchiseSection({ showHeader = true }: { showHeader?: boolean }) {
   const [selectedUnits, setSelectedUnits] = useState<FranchiseEvUnits>(50);
   const [selectedPlanOption, setSelectedPlanOption] =
     useState<PlanOptionValue>("50 EV Fleet Plan");
@@ -181,8 +183,9 @@ export function FranchiseSection() {
   return (
     <section
       id="franchise"
-      aria-labelledby="franchise-heading"
-      className="relative scroll-mt-24 overflow-hidden border-t border-[#EBEBEB] bg-gradient-to-b from-[#FAFBFD] via-white to-[#F4F6F9] py-20 text-[#0F0F0F] sm:scroll-mt-28 sm:py-28"
+      aria-labelledby={showHeader ? "franchise-heading" : undefined}
+      aria-label={showHeader ? undefined : "Aurum EV Franchise Fleet Plans and Enquiry"}
+      className="relative scroll-mt-24 overflow-hidden border-t border-[#EBEBEB] bg-gradient-to-b from-[#FAFBFD] via-white to-[#F4F6F9] py-16 text-[#0F0F0F] sm:scroll-mt-28 sm:py-24"
     >
       {/* Subtle Champagne Gold & Chrome Radial Ambient Glow */}
       <div
@@ -191,41 +194,44 @@ export function FranchiseSection() {
       />
 
       <div className="aurum-container relative z-10 space-y-12">
-        {/* SECTION HEADER */}
-        <RevealOnScroll className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C69A43]/35 bg-[#FAF7F0] px-4 py-1.5">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FCAA30] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FCAA30]" />
-            </span>
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E7524]">
-              NEW LAUNCH · FRANCHISE PLAN
-            </span>
-          </div>
+        {showHeader && (
+          <RevealOnScroll className="mx-auto max-w-3xl text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#C69A43]/35 bg-[#FAF7F0] px-4 py-1.5">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FCAA30] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FCAA30]" />
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#9E7524]">
+                NEW LAUNCH · FRANCHISE PLAN
+              </span>
+            </div>
 
-          <h2
-            id="franchise-heading"
-            className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#0F0F0F] sm:text-5xl lg:text-[52px]"
-          >
-            Aurum EV{" "}
-            <span className="bg-gradient-to-r from-[#8E671D] via-[#FCAA30] to-[#8E671D] bg-clip-text text-transparent">
-              Franchise Plan
-            </span>
-          </h2>
+            <h2
+              id="franchise-heading"
+              className="mt-4 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#0F0F0F] sm:text-5xl lg:text-[52px]"
+            >
+              Aurum EV{" "}
+              <span className="bg-gradient-to-r from-[#8E671D] via-[#FCAA30] to-[#8E671D] bg-clip-text text-transparent">
+                Franchise Plan
+              </span>
+            </h2>
 
-          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#52525B] sm:text-base">
-            Build your electric mobility rental fleet with Aurum Fleet Solutions Pvt Ltd across
-            structured 25 EV, 50 EV, and 100 EV city hub plans.
-          </p>
-        </RevealOnScroll>
+            <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-[#52525B] sm:text-base">
+              Build your electric mobility rental fleet with Aurum Fleet Solutions Pvt Ltd across
+              structured 25 EV, 50 EV, and 100 EV city hub plans.
+            </p>
+          </RevealOnScroll>
+        )}
 
         {/* 3 FRANCHISE TIER CARDS: 25 EV | 50 EV | 100 EV */}
         <RevealOnScroll delayMs={40}>
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div id="franchise-plans" className="grid scroll-mt-28 gap-6 lg:grid-cols-3">
             {FRANCHISE_PLANS.map((plan) => {
               const isSelected = selectedUnits === plan.evUnits;
               const isFlagship = plan.evUnits === 100;
               const isPopular = plan.evUnits === 50;
+              const total60MonthRental = plan.monthlyRental * FRANCHISE_AT_A_GLANCE.tenureMonths;
+              const projected5YearSurplus = total60MonthRental - plan.totalPlanValue;
 
               const metricRows = [
                 {
@@ -260,14 +266,14 @@ export function FranchiseSection() {
                 },
               ] as const;
 
-              return (
-                <article
-                  key={plan.evUnits}
-                  className={`group relative flex flex-col rounded-[2rem] p-[1.5px] transition-all duration-300 hover:-translate-y-1 ${
-                    isSelected || isFlagship
-                      ? "bg-[linear-gradient(135deg,#FFFFFF_0%,#FCAA30_35%,#FDE6B6_65%,#C69A43_100%)] shadow-[0_24px_60px_rgba(198,154,67,0.18)]"
-                      : "bg-[linear-gradient(135deg,#FFFFFF_0%,#CBD5E1_36%,#F8FAFC_68%,#CBD5E1_100%)] shadow-[0_16px_42px_rgba(15,15,15,0.07)]"
-                  }`}
+              const borderGradientClass =
+                isSelected || isFlagship
+                  ? "bg-[linear-gradient(135deg,#FFFFFF_0%,#FCAA30_35%,#FDE6B6_65%,#C69A43_100%)]"
+                  : "bg-[linear-gradient(135deg,#FFFFFF_0%,#CBD5E1_36%,#F8FAFC_68%,#CBD5E1_100%)]";
+
+              const frontFace = (
+                <div
+                  className={`flex h-full w-full flex-col rounded-[2rem] p-[1.5px] ${borderGradientClass}`}
                 >
                   <div className="flex h-full flex-col overflow-hidden rounded-[calc(2rem-1.5px)] bg-white">
                     {/* Obsidian Plan Header */}
@@ -276,9 +282,14 @@ export function FranchiseSection() {
                         <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E2E8F0]">
                           {plan.badgeLabel}
                         </span>
-                        {(isPopular || isFlagship) && (
+                        {isPopular || isFlagship ? (
                           <span className="rounded-full bg-gradient-to-r from-[#FCAA30] to-[#F5CF7E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F0F0F]">
                             {isFlagship ? "Maximum Scale" : "Recommended"}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#94A3B8]">
+                            <RotateCw className="h-3 w-3 text-[#FCAA30]" />
+                            Flip
                           </span>
                         )}
                       </div>
@@ -290,13 +301,13 @@ export function FranchiseSection() {
                         </span>
                       </p>
 
-                      <div className="mx-auto mt-2.5 inline-flex items-center rounded-full bg-gradient-to-r from-[#FCAA30] via-[#FFD27D] to-[#FCAA30] px-4 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#0F0F0F] shadow-sm">
-                        Fleet Plan
+                      <div className="mx-auto mt-2.5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FCAA30] via-[#FFD27D] to-[#FCAA30] px-4 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#0F0F0F] shadow-sm">
+                        <span>Fleet Plan</span>
                       </div>
                     </div>
 
-                    {/* Light Cream/Gold Financial Rows Matching Poster */}
-                    <div className="flex-1 space-y-2.5 bg-[#FAF7F0]/65 px-5 py-5">
+                    {/* Light Cream/Gold Financial Rows */}
+                    <div className="flex-1 space-y-2 bg-[#FAF7F0]/65 px-5 py-4">
                       {metricRows.map((row) => {
                         const Icon = row.icon;
                         return (
@@ -329,7 +340,7 @@ export function FranchiseSection() {
                     </div>
 
                     {/* Obsidian 5-Year ROI Footer + Select CTA */}
-                    <div className="bg-[linear-gradient(145deg,#181A1F_0%,#0B0C0E_100%)] px-6 pb-6 pt-5 text-white">
+                    <div className="bg-[linear-gradient(145deg,#181A1F_0%,#0B0C0E_100%)] px-6 pb-5 pt-4 text-white">
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
                           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FCAA30]/35 bg-[#FCAA30]/15 text-[#FCAA30]">
@@ -349,21 +360,133 @@ export function FranchiseSection() {
                         </p>
                       </div>
 
+                      <div className="mt-3 flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectTier(plan.evUnits, true)}
+                          className={`flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold uppercase tracking-[0.14em] transition ${
+                            isSelected
+                              ? "bg-gradient-to-r from-[#FCAA30] via-[#FFD27D] to-[#FCAA30] text-[#0F0F0F] shadow-[0_8px_24px_rgba(252,170,48,0.35)]"
+                              : "border border-white/20 bg-white/[0.08] text-white hover:border-[#FCAA30]/60 hover:bg-white/[0.14]"
+                          }`}
+                        >
+                          <span>Select {plan.evUnits} EV Plan</span>
+                          <ArrowDownRight className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#94A3B8]">
+                        <RotateCw className="h-3 w-3 text-[#FCAA30]" />
+                        <span>Click or drag card to flip</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+
+              const backFace = (
+                <div className="flex h-full w-full flex-col rounded-[2rem] bg-[linear-gradient(135deg,#FFFFFF_0%,#FCAA30_35%,#FDE6B6_65%,#C69A43_100%)] p-[1.5px]">
+                  <div className="flex h-full flex-col justify-between overflow-hidden rounded-[calc(2rem-1.5px)] bg-[linear-gradient(155deg,#1D2025_0%,#111317_55%,#090A0D_100%)] p-6 text-white">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-full border border-[#FCAA30]/35 bg-[#FCAA30]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCAA30]">
+                          {plan.evUnits} EV Breakdown
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#CBD5E1]">
+                          <RotateCw className="h-3 w-3 text-[#FCAA30]" />
+                          Front
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-white">
+                        {FRANCHISE_AT_A_GLANCE.tenureYears}-Year Hub Projection
+                      </h3>
+                      <p className="mt-1 text-xs text-[#94A3B8]">
+                        Based on {plan.evUnits} EVs @ {formatINR(plan.rentalPerEv)}/EV monthly
+                        rental over {FRANCHISE_AT_A_GLANCE.tenureMonths} months.
+                      </p>
+
+                      <div className="mt-5 space-y-2.5">
+                        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                          <span className="text-xs text-[#CBD5E1]">60-Month Total Rental</span>
+                          <span className="font-display text-base font-bold text-white tabular-nums">
+                            {formatINR(total60MonthRental)}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                          <span className="text-xs text-[#CBD5E1]">Total Capital (EVs + Setup)</span>
+                          <span className="font-display text-base font-bold text-[#E2E8F0] tabular-nums">
+                            {formatINR(plan.totalPlanValue)}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between rounded-2xl border border-[#FCAA30]/40 bg-[#FCAA30]/10 px-4 py-3">
+                          <span className="text-xs font-semibold text-[#F5CF7E]">
+                            Net 5-Yr Projection
+                          </span>
+                          <span className="font-display text-lg font-bold text-[#FCAA30] tabular-nums">
+                            {formatINR(projected5YearSurplus)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <ul className="mt-5 space-y-2 text-xs text-[#CBD5E1]">
+                        <li className="flex items-center gap-2">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#13B75E]" />
+                          <span>{formatINR(plan.vehicleValue)} EV fleet asset base</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#13B75E]" />
+                          <span>{formatINR(plan.setupCost)} hub branding &amp; setup kit</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#13B75E]" />
+                          <span>Rider KYC, SOP playbook &amp; partner support</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="pt-4">
                       <button
                         type="button"
                         onClick={() => handleSelectTier(plan.evUnits, true)}
-                        className={`mt-4 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold uppercase tracking-[0.14em] transition ${
-                          isSelected
-                            ? "bg-gradient-to-r from-[#FCAA30] via-[#FFD27D] to-[#FCAA30] text-[#0F0F0F] shadow-[0_8px_24px_rgba(252,170,48,0.35)]"
-                            : "border border-white/20 bg-white/[0.08] text-white hover:border-[#FCAA30]/60 hover:bg-white/[0.14]"
-                        }`}
+                        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FCAA30] via-[#FFD27D] to-[#FCAA30] py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#0F0F0F] shadow-[0_8px_24px_rgba(252,170,48,0.35)] transition hover:brightness-105"
                       >
-                        <span>Select {plan.evUnits} EV Plan</span>
+                        <span>Enquire for {plan.evUnits} EV</span>
                         <ArrowDownRight className="h-4 w-4" />
                       </button>
+                      <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#94A3B8]">
+                        <RotateCw className="h-3 w-3 text-[#FCAA30]" />
+                        <span>Click or drag to flip back</span>
+                      </p>
                     </div>
                   </div>
-                </article>
+                </div>
+              );
+
+              return (
+                <FlipCard
+                  key={plan.evUnits}
+                  front={frontFace}
+                  back={backFace}
+                  axis="y"
+                  flipOnClick
+                  draggable
+                  tilt
+                  tiltMax={9}
+                  glare
+                  glareOpacity={0.22}
+                  hoverScale={1.02}
+                  perspective={1200}
+                  stiffness={170}
+                  damping={20}
+                  width="100%"
+                  height={670}
+                  radius={32}
+                  background="transparent"
+                  shadow
+                  shadowColor="#101827"
+                  shadowOpacity={0.26}
+                  ariaLabel={`${plan.evUnits} EV Franchise Fleet Plan card`}
+                />
               );
             })}
           </div>

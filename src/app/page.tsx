@@ -8,7 +8,6 @@ import { AboutAurumSection } from "@/components/AboutAurumSection";
 import { FoundersSection } from "@/components/FoundersSection";
 import { PartnersHolographicSection } from "@/components/PartnersHolographicSection";
 import { WhyChooseAurumSection } from "@/components/WhyChooseAurumSection";
-import { FranchiseSection } from "@/components/FranchiseSection";
 import { RiderStoriesSection } from "@/components/RiderStoriesSection";
 import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
 import { query } from "@/lib/db";
@@ -17,6 +16,7 @@ import { getAppUrl } from "@/lib/app-url";
 import {
   buildFaqJsonLd,
   buildLocalBusinessJsonLd,
+  buildMobilityServicesJsonLd,
   buildPageMetadata,
   safeJsonLd,
 } from "@/lib/seo";
@@ -25,14 +25,20 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Electric Scooter Rentals & EV Fleet Solutions",
   absoluteTitle: "AURUM EV | Electric Scooter Rentals & EV Fleet Solutions in Delhi & Noida",
   description:
-    "Rent electric two-wheelers in Delhi & Noida for delivery partners, commuters, and businesses, or explore managed EV fleet investment plans with Aurum Fleet Solutions Pvt Ltd.",
+    "Rent electric two-wheelers in Delhi & Noida for delivery partners, commuters, and businesses, or launch an EV city franchise & fleet plan with Aurum Fleet Solutions Pvt Ltd.",
   path: "/",
   keywords: [
     "AURUM EV",
+    "Aurum Fleet",
+    "Aurum Fleet Solutions",
     "electric scooter rental Delhi",
     "electric scooter rental Noida",
+    "Sector 65 Noida EV rental",
+    "Netaji Subhash Place EV rental",
     "delivery partner EV rental",
+    "Blinkit Zomato Swiggy EV scooter rent",
     "EV fleet investment India",
+    "Aurum EV franchise",
   ],
 });
 
@@ -51,12 +57,17 @@ export default async function HomePage() {
   const appUrl = getAppUrl();
   const faqJsonLd = faqsRes.rows.length > 0 ? buildFaqJsonLd(faqsRes.rows) : null;
   const localBusinessJsonLd = buildLocalBusinessJsonLd(appUrl);
+  const mobilityServicesJsonLd = buildMobilityServicesJsonLd(appUrl);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#0F0F0F]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(localBusinessJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(mobilityServicesJsonLd) }}
       />
       {faqJsonLd && (
         <script
@@ -104,9 +115,6 @@ export default async function HomePage() {
 
         {/* SECTION 05 – WHY CHOOSE AURUM */}
         <WhyChooseAurumSection />
-
-        {/* SECTION 06 – AURUM HUB FRANCHISE MODEL */}
-        <FranchiseSection />
 
         {/* 6. SUSTAINABILITY & VERIFIED TESTIMONIALS */}
         <section className="border-t border-[#EBEBEB] bg-[#F4F4F4] py-16">

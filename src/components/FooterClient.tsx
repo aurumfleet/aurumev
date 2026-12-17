@@ -24,7 +24,7 @@ const FOOTER_GROUPS = [
     links: [
       { href: "/invest", label: "Investment Plans" },
       { href: "/invest#investment-calculator", label: "Investment Calculator" },
-      { href: "/#franchise", label: "City Franchise Model" },
+      { href: "/franchise", label: "City Franchise Model" },
       { href: "/business", label: "Business Fleet Solutions" },
       { href: "/investor-disclosures", label: "Investor Disclosures" },
     ],

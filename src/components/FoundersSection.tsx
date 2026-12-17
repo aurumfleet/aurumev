@@ -245,7 +245,7 @@ export function FoundersSection() {
               <strong className="font-semibold text-[#0F0F0F]">
                 Aurum Fleet Solutions Private Limited
               </strong>{" "}
-              · Incorporated 21 May 2026 · Sector 62, Noida
+              · Incorporated 21 May 2026 · Sector 65, Noida
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link

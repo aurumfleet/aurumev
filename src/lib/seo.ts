@@ -93,15 +93,38 @@ export function buildOrganizationJsonLd(appUrl: string) {
     "@type": "Organization",
     "@id": `${appUrl}/#organization`,
     name: SITE_BRAND_NAME,
+    alternateName: ["Aurum Fleet", "Aurum EV Mobility", SITE_LEGAL_NAME],
     legalName: SITE_LEGAL_NAME,
     url: appUrl,
     logo: `${appUrl}/images/aurum-emblem.png`,
     slogan: "Driven by Trust. Powered by Tomorrow.",
+    foundingDate: "2026-05-21",
+    founder: {
+      "@type": "Person",
+      name: "Priyank Vashishtha",
+      jobTitle: "Founder & Director",
+    },
     email: "info@aurumfleets.com",
     telephone: "+91-77799-90277",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Ground Floor, B 130, Dharampal Satyapal Rd, B Block, Sector 65",
+      addressLocality: "Noida",
+      addressRegion: "UP",
+      postalCode: "201301",
+      addressCountry: "IN",
+    },
+    knowsAbout: [
+      "Electric two-wheeler rentals",
+      "Delivery partner EV scooter rentals",
+      "Commercial EV fleet management",
+      "Electric mobility fleet investment plans",
+      "Authorized EV rental city hub franchise",
+    ],
     areaServed: [
       { "@type": "City", name: "New Delhi" },
       { "@type": "City", name: "Noida" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
     ],
     contactPoint: [
       {
@@ -169,24 +192,115 @@ export function buildLocalBusinessJsonLd(appUrl: string) {
     "@context": "https://schema.org",
     "@graph": AURUM_NCR_HUBS.map((hub) => ({
       "@type": "LocalBusiness",
+      additionalType: "https://schema.org/AutoRental",
       name: `${SITE_BRAND_NAME} — ${hub.city} (${hub.hub})`,
       url: `${appUrl}/locations`,
       image: `${appUrl}${DEFAULT_OG_IMAGE}`,
       telephone: "+91-77799-90277",
       email: "info@aurumfleets.com",
+      priceRange: "₹₹",
       parentOrganization: {
         "@id": `${appUrl}/#organization`,
       },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "09:00",
+          closes: "19:00",
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: hub.address,
         addressLocality: hub.city,
         addressRegion: hub.city === "Delhi" ? "DL" : "UP",
+        ...(hub.city === "Noida" ? { postalCode: "201301" } : {}),
         addressCountry: "IN",
       },
-      areaServed: hub.city,
+      areaServed: [
+        { "@type": "City", name: hub.city },
+        { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      ],
     })),
   };
+}
+
+export function buildMobilityServicesJsonLd(appUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Electric Two-Wheeler Rentals, Fleet Investment & Franchise Solutions",
+    provider: {
+      "@id": `${appUrl}/#organization`,
+    },
+    areaServed: [
+      { "@type": "City", name: "New Delhi" },
+      { "@type": "City", name: "Noida" },
+      { "@type": "Country", name: "India" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "AURUM EV Mobility & Fleet Solutions",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          name: "Delivery Partner & Daily EV Scooter Rentals",
+          description:
+            "Daily, weekly, and monthly electric two-wheeler rentals in Delhi & Noida for Zomato, Swiggy, Blinkit, Zepto, Rapido, and commuters.",
+          url: `${appUrl}/rentals`,
+        },
+        {
+          "@type": "Offer",
+          name: "EV Fleet Investment Plans (2 to 50 EVs)",
+          description:
+            "Structured 48-month electric two-wheeler fleet deployment tiers starting at ₹70,000 + 5% GST per EV with ₹4,300 to ₹5,500 monthly rental per EV.",
+          url: `${appUrl}/invest`,
+        },
+        {
+          "@type": "Offer",
+          name: "Aurum EV City Franchise Plans (25, 50 & 100 EVs)",
+          description:
+            "Authorized FOFO electric mobility rental hub plans across 25 EV, 50 EV, and 100 EV configurations with hub setup support and 5-year horizon.",
+          url: `${appUrl}/franchise`,
+        },
+        {
+          "@type": "Offer",
+          name: "Corporate & B2B EV Fleet Solutions",
+          description:
+            "Bulk commercial electric scooter leasing with consolidated GST billing and SLA hub maintenance.",
+          url: `${appUrl}/business`,
+        },
+      ],
+    },
+  };
+}
+
+export function buildFranchiseFaqJsonLd() {
+  return buildFaqJsonLd([
+    {
+      question: "What fleet sizes are offered in the Aurum EV Franchise Plan?",
+      answer:
+        "Aurum Fleet Solutions offers three structured city hub tiers: 25 EV Fleet Plan, 50 EV Fleet Plan, and 100 EV Fleet Plan at an Aurum Rate of ₹73,500 per EV (₹70,000 + 5% GST).",
+    },
+    {
+      question: "What is the Total Plan Value and Monthly Rental across the Franchise tiers?",
+      answer:
+        "For 25 EVs: ₹20,87,500 total plan value and ₹1,30,000 monthly rental (₹5,200/EV). For 50 EVs: ₹41,75,000 total plan value and ₹3,00,000 monthly rental (₹6,000/EV). For 100 EVs: ₹80,50,000 total plan value and ₹6,40,000 monthly rental (₹6,400/EV).",
+    },
+    {
+      question: "What operational support does Aurum EV provide to Franchise partners?",
+      answer:
+        "Franchise partners receive authorized Aurum EV hub branding, launch playbook, rider KYC verification templates, scheduled maintenance SOP checklists, and centralized team support.",
+    },
+  ]);
 }
 
 export function buildBlogPostingJsonLd(

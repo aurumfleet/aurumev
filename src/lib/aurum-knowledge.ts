@@ -800,7 +800,7 @@ const TOPICS: readonly KnowledgeTopic[] = [
           { label: "5 Years ROI", value: "≈ 273% – 377%" },
         ],
         actions: [
-          { label: "View Franchise Plans →", href: "/#franchise" },
+          { label: "View Franchise Plans →", href: "/franchise" },
           { label: "Message Partnerships Team →", href: "/contact" },
         ],
         followUps: [

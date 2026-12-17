@@ -1,0 +1,37 @@
+# AURUM EV — Aurum Fleet Solutions Private Limited
+
+> Official electric two-wheeler rental, corporate fleet management, EV fleet investment, and city hub franchise platform operating across Delhi-NCR (Netaji Subhash Place, New Delhi & Sector 65, Noida).
+
+## Key Website Pages
+- Homepage: /
+- EV Rentals & Booking: /rentals
+- For Delivery Partners (Zomato, Swiggy, Blinkit, Zepto, Rapido, Porter): /riders
+- EV Fleet Catalogue: /fleet
+- Delhi & Noida Hub Locations: /locations
+- EV Fleet Investment Plans (2 to 50 EVs): /invest
+- Aurum City Franchise Plans (25, 50 & 100 EVs): /franchise
+- Business & Corporate EV Fleet Solutions: /business
+- How EV Rentals Work: /how-it-works
+- FAQs & Rider Help Centre: /faq
+- About Aurum Fleet Solutions: /about
+- Contact & Support Desk: /contact
+- Insights & Mobility Blog: /blog
+
+## Service Hubs
+- Noida Hub (HQ): Ground Floor, B 130, Dharampal Satyapal Rd, B Block, Sector 65, Noida, Uttar Pradesh 201301
+- Delhi Hub: Office No. 201-202, Pearl Best Heights-1, Netaji Subhash Place, New Delhi
+- Hours: Mon – Sat, 09:00 AM – 07:00 PM IST
+- Phone / WhatsApp: +91 77799 90277
+- Email: info@aurumfleets.com
+
+## Fleet Investment Plans (48 Months)
+- Per-EV Investment: ₹70,000 + 5% GST (₹3,500) = ₹73,500 total per EV
+- Defined Tiers: 2 EVs (₹4,300/EV/mo), 5 EVs (₹4,600/EV/mo), 10 EVs (₹5,000/EV/mo), 25 EVs (₹5,200/EV/mo), 50 EVs (₹5,500/EV/mo)
+
+## City Franchise Plans (5 Years / 60 Months Horizon)
+- 25 EV Fleet Plan: Vehicle Value ₹18,37,500 + Setup Cost ₹2,50,000 = ₹20,87,500 | Monthly Rental ₹1,30,000 (₹5,200/EV) | 5 Years ROI ≈ 273%
+- 50 EV Fleet Plan: Vehicle Value ₹36,75,000 + Setup Cost ₹5,00,000 = ₹41,75,000 | Monthly Rental ₹3,00,000 (₹6,000/EV) | 5 Years ROI ≈ 331%
+- 100 EV Fleet Plan: Vehicle Value ₹73,50,000 + Setup Cost ₹7,00,000 = ₹80,50,000 | Monthly Rental ₹6,40,000 (₹6,400/EV) | 5 Years ROI ≈ 377%
+
+## Leadership
+- Priyank Vashishtha — Founder & Director, Aurum Fleet Solutions Private Limited (Incorporated 21 May 2026)
