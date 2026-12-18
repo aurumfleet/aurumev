@@ -18,14 +18,18 @@ import {
   buildLocalBusinessJsonLd,
   buildMobilityServicesJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const HOME_TITLE = "AURUM EV | EV Scooter Rentals & Fleet Solutions Delhi Noida";
+const HOME_DESCRIPTION =
+  "Rent electric scooters in Delhi & Noida for delivery work or explore EV fleet investment and city franchise plans with Aurum Fleet Solutions Pvt Ltd.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Electric Scooter Rentals & EV Fleet Solutions",
-  absoluteTitle: "AURUM EV | Electric Scooter Rentals & EV Fleet Solutions in Delhi & Noida",
-  description:
-    "Rent electric two-wheelers in Delhi & Noida for delivery partners, commuters, and businesses, or launch an EV city franchise & fleet plan with Aurum Fleet Solutions Pvt Ltd.",
+  absoluteTitle: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   path: "/",
   keywords: [
     "AURUM EV",
@@ -58,9 +62,18 @@ export default async function HomePage() {
   const faqJsonLd = faqsRes.rows.length > 0 ? buildFaqJsonLd(faqsRes.rows) : null;
   const localBusinessJsonLd = buildLocalBusinessJsonLd(appUrl);
   const mobilityServicesJsonLd = buildMobilityServicesJsonLd(appUrl);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/",
+    name: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#0F0F0F]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(localBusinessJsonLd) }}

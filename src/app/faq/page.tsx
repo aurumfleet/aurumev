@@ -8,13 +8,16 @@ import {
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const FAQ_DESC =
+  "Aurum Fleet Solutions Rider Help Centre: clear answers on EV rentals, delivery plans, Delhi & Noida hubs, security deposit, charging, and maintenance.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Frequently Asked Questions | Rider Help Centre",
-  description:
-    "Aurum Fleet Solutions Rider Help Centre: answers about EV rentals, delivery work, Delhi & Noida hubs, payment plans, charging, and maintenance.",
+  description: FAQ_DESC,
   path: "/faq",
   keywords: [
     "AURUM EV FAQ",
@@ -35,9 +38,18 @@ export default async function FaqPage() {
     { name: "FAQ", path: "/faq" },
   ]);
   const faqJsonLd = res.rows.length > 0 ? buildFaqJsonLd(res.rows) : null;
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/faq",
+    name: "Frequently Asked Questions | Rider Help Centre | AURUM EV",
+    description: FAQ_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F4F4]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

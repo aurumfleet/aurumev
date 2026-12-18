@@ -14,6 +14,7 @@ import {
   buildMobilityServicesJsonLd,
   buildOrganizationJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   buildWebSiteJsonLd,
   safeJsonLd,
 } from "../src/lib/seo";
@@ -34,6 +35,12 @@ describe("AURUM EV SEO Foundations", () => {
     expect(rules[0]?.allow).toBe("/");
     expect(rules[0]?.disallow).toEqual(
       expect.arrayContaining(["/api", "/admin", "/dashboard", "/portal"])
+    );
+    const allAgents = rules.flatMap((r) =>
+      Array.isArray(r.userAgent) ? r.userAgent : r.userAgent ? [r.userAgent] : []
+    );
+    expect(allAgents).toEqual(
+      expect.arrayContaining(["Googlebot", "Bingbot", "GPTBot", "PerplexityBot", "ClaudeBot"])
     );
   });
 
@@ -119,6 +126,15 @@ describe("AURUM EV SEO Foundations", () => {
     expect(franchiseFaqs["@type"]).toBe("FAQPage");
     expect(franchiseFaqs.mainEntity.length).toBeGreaterThanOrEqual(3);
     expect(safeJsonLd(services)).not.toContain("aggregateRating");
+
+    const webPage = buildWebPageJsonLd(appUrl, {
+      path: "/franchise",
+      name: "EV Franchise Plan",
+      description: "Launch an Aurum EV city hub franchise.",
+    });
+    expect(webPage["@type"]).toBe("WebPage");
+    expect(webPage.inLanguage).toBe("en-IN");
+    expect(webPage.speakable["@type"]).toBe("SpeakableSpecification");
 
     const serializedFaq = safeJsonLd(faqs);
     expect(serializedFaq).not.toContain("<script>");

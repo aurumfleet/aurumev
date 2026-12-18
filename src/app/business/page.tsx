@@ -5,12 +5,19 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BusinessProposalForm } from "@/components/BusinessProposalForm";
 import { getAppUrl } from "@/lib/app-url";
-import { buildBreadcrumbJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
+
+const BUSINESS_DESC =
+  "Bulk electric scooter rentals, centralized corporate fleet management, GST billing, and flexible B2B mobility solutions by Aurum Fleet Solutions Pvt Ltd.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Business & Corporate EV Fleet Solutions",
-  description:
-    "Bulk electric two-wheeler rentals, centralized corporate fleet management, consolidated GST billing, and flexible commercial agreements by Aurum Fleet Solutions Pvt Ltd.",
+  description: BUSINESS_DESC,
   path: "/business",
   keywords: [
     "corporate EV fleet rental",
@@ -20,13 +27,23 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function BusinessPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getAppUrl(), [
+  const appUrl = getAppUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(appUrl, [
     { name: "Home", path: "/" },
     { name: "Business Fleet", path: "/business" },
   ]);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/business",
+    name: "Business & Corporate EV Fleet Solutions | AURUM EV",
+    description: BUSINESS_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F4F4]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

@@ -16,12 +16,19 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
 import { getAppUrl } from "@/lib/app-url";
-import { buildBreadcrumbJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
+
+const HOW_DESC =
+  "Four simple steps to rent an electric scooter with AURUM EV: choose your Delhi or Noida hub & plan, submit details, complete KYC, and start riding.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "How EV Rentals Work",
-  description:
-    "Four simple steps to rent an electric two-wheeler with AURUM EV: choose your city & plan, submit details, complete hub KYC, and start riding.",
+  title: "How EV Rentals & KYC Onboarding Work",
+  description: HOW_DESC,
   path: "/how-it-works",
   keywords: [
     "how EV rental works",
@@ -85,13 +92,23 @@ const QUICK_INFO = [
 ];
 
 export default function HowItWorksPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getAppUrl(), [
+  const appUrl = getAppUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(appUrl, [
     { name: "Home", path: "/" },
     { name: "How It Works", path: "/how-it-works" },
   ]);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/how-it-works",
+    name: "How EV Rentals & KYC Onboarding Work | AURUM EV",
+    description: HOW_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

@@ -17,12 +17,19 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
 import { getAppUrl } from "@/lib/app-url";
-import { buildBreadcrumbJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
+
+const ABOUT_DESC =
+  "Discover the mission, leadership principles, and operational discipline behind AURUM EV by Aurum Fleet Solutions Pvt Ltd across Delhi & Noida.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us | Aurum Fleet Solutions Pvt Ltd",
-  description:
-    "Discover the mission, leadership principles, and operational discipline behind AURUM EV by Aurum Fleet Solutions Pvt Ltd across Delhi & Noida.",
+  description: ABOUT_DESC,
   path: "/about",
   keywords: [
     "Aurum Fleet Solutions Pvt Ltd",
@@ -121,13 +128,23 @@ const SEGMENTS = [
 ];
 
 export default function AboutPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getAppUrl(), [
+  const appUrl = getAppUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(appUrl, [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
   ]);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/about",
+    name: "About Us | Aurum Fleet Solutions Pvt Ltd | AURUM EV",
+    description: ABOUT_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

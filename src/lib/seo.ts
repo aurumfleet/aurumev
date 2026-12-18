@@ -303,6 +303,40 @@ export function buildFranchiseFaqJsonLd() {
   ]);
 }
 
+export function buildWebPageJsonLd(
+  appUrl: string,
+  options: {
+    path: string;
+    name: string;
+    description: string;
+    datePublished?: string;
+    dateModified?: string;
+  }
+) {
+  const pageUrl = options.path === "/" ? appUrl : `${appUrl}${options.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: options.name,
+    description: options.description,
+    inLanguage: "en-IN",
+    datePublished: options.datePublished ?? "2026-05-21",
+    dateModified: options.dateModified ?? "2026-12-18",
+    isPartOf: {
+      "@id": `${appUrl}/#website`,
+    },
+    publisher: {
+      "@id": `${appUrl}/#organization`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", ".geo-summary"],
+    },
+  };
+}
+
 export function buildBlogPostingJsonLd(
   appUrl: string,
   post: {

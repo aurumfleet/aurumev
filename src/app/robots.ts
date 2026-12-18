@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAppUrl } from "@/lib/app-url";
 
+const PUBLIC_DISALLOW = ["/api", "/admin", "/dashboard", "/portal"];
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getAppUrl();
   return {
@@ -8,7 +10,22 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api", "/admin", "/dashboard", "/portal"],
+        disallow: PUBLIC_DISALLOW,
+      },
+      {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "PerplexityBot",
+          "ClaudeBot",
+          "anthropic-ai",
+          "Google-Extended",
+        ],
+        allow: ["/", "/llms.txt", "/sitemap.xml"],
+        disallow: PUBLIC_DISALLOW,
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

@@ -19,13 +19,16 @@ import {
   buildBreadcrumbJsonLd,
   buildLocalBusinessJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const RIDERS_DESC =
+  "Reliable weekly & monthly electric two-wheeler rentals built for Zomato, Swiggy, Blinkit, Zepto, Rapido & Porter delivery partners across Delhi and Noida.";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "EV Rentals for Delivery Partners in Delhi & Noida",
-  description:
-    "Reliable weekly and monthly electric two-wheeler rentals designed for last-mile delivery partners and gig workers in Delhi & Noida.",
+  title: "Delivery Partner EV Rentals | Delhi & Noida",
+  description: RIDERS_DESC,
   path: "/riders",
   keywords: [
     "EV rental for delivery partners",
@@ -41,9 +44,18 @@ export default function RidersPage() {
     { name: "Delivery Riders", path: "/riders" },
   ]);
   const localBusinessJsonLd = buildLocalBusinessJsonLd(appUrl);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/riders",
+    name: "Delivery Partner EV Rentals | Delhi & Noida | AURUM EV",
+    description: RIDERS_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

@@ -17,13 +17,16 @@ import {
   buildBreadcrumbJsonLd,
   buildLocalBusinessJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const LOCATIONS_DESC =
+  "Visit AURUM EV hubs at Netaji Subhash Place (New Delhi) or Sector 65 (Noida) for EV scooter rentals, rider KYC onboarding, and hub maintenance support.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Service Hub Locations in Delhi & Noida",
-  description:
-    "Find your nearest AURUM EV service hub in Netaji Subhash Place (New Delhi) or Sector 65 (Noida) for electric two-wheeler rentals, KYC onboarding, and maintenance support.",
+  description: LOCATIONS_DESC,
   path: "/locations",
   keywords: [
     "AURUM EV Delhi hub",
@@ -68,9 +71,18 @@ export default async function LocationsPage() {
     { name: "Locations", path: "/locations" },
   ]);
   const localBusinessJsonLd = buildLocalBusinessJsonLd(appUrl);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/locations",
+    name: "Service Hub Locations in Delhi & Noida | AURUM EV",
+    description: LOCATIONS_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

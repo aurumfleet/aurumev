@@ -9,13 +9,16 @@ import {
   buildBreadcrumbJsonLd,
   buildLocalBusinessJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const CONTACT_DESC =
+  "Contact Aurum Fleet Solutions Pvt Ltd for Delhi & Noida EV scooter rentals, delivery rider plans, franchise partnerships, and fleet support on +91 77799 90277.";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Us",
-  description:
-    "Reach Aurum Fleet Solutions Pvt Ltd for EV rentals in Delhi & Noida, delivery partner plans, business fleet partnerships, or rider support.",
+  title: "Contact AURUM EV | Delhi & Noida Rental Support",
+  description: CONTACT_DESC,
   path: "/contact",
   keywords: [
     "contact AURUM EV",
@@ -38,9 +41,18 @@ export default async function ContactPage() {
     { name: "Contact Us", path: "/contact" },
   ]);
   const localBusinessJsonLd = buildLocalBusinessJsonLd(appUrl);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/contact",
+    name: "Contact AURUM EV | Delhi & Noida Rental Support | AURUM EV",
+    description: CONTACT_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F4F4]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

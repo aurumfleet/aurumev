@@ -560,6 +560,94 @@ export function FranchiseSection({ showHeader = true }: { showHeader?: boolean }
           </div>
         </RevealOnScroll>
 
+        {/* GEO-OPTIMIZED SIDE-BY-SIDE COMPARISON TABLE */}
+        <RevealOnScroll delayMs={70}>
+          <div className="overflow-hidden rounded-[1.75rem] border border-black/[0.07] bg-white shadow-[0_14px_38px_rgba(15,15,15,0.05)]">
+            <div className="border-b border-[#EFECE4] bg-[#FAFBFD] px-6 py-4">
+              <h3 className="font-display text-lg font-semibold text-[#0F0F0F]">
+                Franchise Tier Comparison (25 vs 50 vs 100 EVs)
+              </h3>
+              <p className="mt-0.5 text-xs text-[#64748B]">
+                Side-by-side unit economics at {formatINR(FRANCHISE_AT_A_GLANCE.aurumRatePerEv)} per
+                EV over a {FRANCHISE_AT_A_GLANCE.tenureYears}-year ({FRANCHISE_AT_A_GLANCE.tenureMonths}
+                -month) horizon.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[#EFECE4] bg-[#FAF7F0]/70 text-[11px] font-bold uppercase tracking-wider text-[#9E7524]">
+                    <th className="px-5 py-3">Plan Metric</th>
+                    {FRANCHISE_PLANS.map((plan) => (
+                      <th key={plan.evUnits} className="px-5 py-3">
+                        {plan.evUnits} EV Fleet Plan
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F1EDE4] text-[#0F0F0F]">
+                  <tr>
+                    <td className="px-5 py-3 font-medium text-[#52525B]">Vehicle Value</td>
+                    {FRANCHISE_PLANS.map((p) => (
+                      <td key={p.evUnits} className="px-5 py-3 font-semibold tabular-nums">
+                        {formatINR(p.vehicleValue)}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-3 font-medium text-[#52525B]">Setup Cost</td>
+                    {FRANCHISE_PLANS.map((p) => (
+                      <td key={p.evUnits} className="px-5 py-3 font-semibold tabular-nums">
+                        {formatINR(p.setupCost)}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr className="bg-[#FAF7F0]/40">
+                    <td className="px-5 py-3 font-semibold text-[#9E7524]">Total Plan Value</td>
+                    {FRANCHISE_PLANS.map((p) => (
+                      <td
+                        key={p.evUnits}
+                        className="px-5 py-3 font-display text-base font-bold text-[#9E7524] tabular-nums"
+                      >
+                        {formatINR(p.totalPlanValue)}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-3 font-medium text-[#52525B]">Monthly Rental</td>
+                    {FRANCHISE_PLANS.map((p) => (
+                      <td key={p.evUnits} className="px-5 py-3 font-semibold tabular-nums">
+                        {formatINR(p.monthlyRental)}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-3 font-medium text-[#52525B]">Rental Per EV / Month</td>
+                    {FRANCHISE_PLANS.map((p) => (
+                      <td key={p.evUnits} className="px-5 py-3 font-semibold tabular-nums">
+                        {formatINR(p.rentalPerEv)}
+                      </td>
+                    ))}
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-3 font-medium text-[#52525B]">
+                      {FRANCHISE_AT_A_GLANCE.tenureYears}-Year ROI Projection
+                    </td>
+                    {FRANCHISE_PLANS.map((p) => (
+                      <td
+                        key={p.evUnits}
+                        className="px-5 py-3 font-display font-bold text-[#0E8A46] tabular-nums"
+                      >
+                        ≈ {p.fiveYearRoiPercent}%
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </RevealOnScroll>
+
         {/* SPLIT DETAILS & INLINE FRANCHISE ENQUIRY FORM */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* LEFT: DARK OBSIDIAN SUPPORT & SELECTED TIER BRIEF */}

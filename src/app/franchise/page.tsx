@@ -14,13 +14,16 @@ import {
   buildFranchiseFaqJsonLd,
   buildMobilityServicesJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const FRANCHISE_DESC =
+  "Launch an Aurum EV city hub franchise across 25, 50, or 100 EVs with clear setup cost, monthly rental yield, and 5-year ROI projections across India.";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Franchise Plan | 25, 50 & 100 EV City Hub Model",
-  description:
-    "Launch an authorized Aurum EV city hub franchise across 25, 50, or 100 electric two-wheelers with transparent vehicle value, hub setup cost, monthly fleet rental, and 5-year projections.",
+  title: "EV Franchise Plan | 25, 50 & 100 EV City Hubs",
+  description: FRANCHISE_DESC,
   path: "/franchise",
   keywords: [
     "Aurum EV franchise",
@@ -59,9 +62,18 @@ export default function FranchisePage() {
   ]);
   const franchiseFaqJsonLd = buildFranchiseFaqJsonLd();
   const mobilityServicesJsonLd = buildMobilityServicesJsonLd(appUrl);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/franchise",
+    name: "EV Franchise Plan | 25, 50 & 100 EV City Hubs | AURUM EV",
+    description: FRANCHISE_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F6F9]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
@@ -123,7 +135,7 @@ export default function FranchisePage() {
                 </span>
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
+              <p className="geo-summary mt-4 max-w-2xl text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
                 Partner with Aurum Fleet Solutions Pvt Ltd to launch an authorized city EV rental
                 hub. Simple, transparent unit economics spanning 25, 50, and 100 electric
                 two-wheelers with dedicated hub setup support.

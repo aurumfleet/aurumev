@@ -4,12 +4,19 @@ import { Footer } from "@/components/Footer";
 import { FleetShowcase, type PublicLocation, type PublicRentalPlan, type PublicVehicleModel } from "@/components/FleetShowcase";
 import { query } from "@/lib/db";
 import { getAppUrl } from "@/lib/app-url";
-import { buildBreadcrumbJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
+
+const FLEET_DESC =
+  "Browse verified electric two-wheeler models, range specs, battery details, and live availability across AURUM EV hubs in Netaji Subhash Place Delhi & Sector 65 Noida.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Electric Fleet",
-  description:
-    "Browse electric two-wheeler models, availability status, and city hubs operated by AURUM EV in Delhi & Noida.",
+  title: "Electric Scooter Fleet Models in Delhi & Noida",
+  description: FLEET_DESC,
   path: "/fleet",
   keywords: [
     "electric two-wheeler fleet",
@@ -35,13 +42,23 @@ export default async function FleetPage() {
     availableCountByModel[row.model_id] = Number(row.cnt);
   }
 
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getAppUrl(), [
+  const appUrl = getAppUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(appUrl, [
     { name: "Home", path: "/" },
     { name: "Our Fleet", path: "/fleet" },
   ]);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/fleet",
+    name: "Electric Scooter Fleet Models in Delhi & Noida | AURUM EV",
+    description: FLEET_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

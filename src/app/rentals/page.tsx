@@ -23,13 +23,16 @@ import {
   buildFaqJsonLd,
   buildLocalBusinessJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const RENTALS_DESC =
+  "Rent an electric scooter in Delhi & Noida for delivery work or commuting. Flexible weekly & monthly EV rental plans with hub servicing and support.";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "EV Rentals for Riders in Delhi & Noida",
-  description:
-    "Rent an electric two-wheeler in Delhi & Noida for delivery work or daily commuting. Flexible weekly & monthly rider plans with scheduled hub servicing and WhatsApp support.",
+  title: "EV Scooter Rentals in Delhi & Noida",
+  description: RENTALS_DESC,
   path: "/rentals",
   keywords: [
     "EV scooter rental Delhi",
@@ -76,9 +79,18 @@ export default async function RentalsPage({
   ]);
   const localBusinessJsonLd = buildLocalBusinessJsonLd(appUrl);
   const faqJsonLd = faqsRes.rows.length > 0 ? buildFaqJsonLd(faqsRes.rows) : null;
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/rentals",
+    name: "EV Scooter Rentals in Delhi & Noida | AURUM EV",
+    description: RENTALS_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8F9FB]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

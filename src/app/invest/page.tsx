@@ -17,13 +17,16 @@ import {
   buildBreadcrumbJsonLd,
   buildMobilityServicesJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
   safeJsonLd,
 } from "@/lib/seo";
 
+const INVEST_DESC =
+  "Explore 48-month EV fleet investment plans (2 to 50 EVs) at ₹70,000 + 5% GST per EV, live monthly rental calculator, and operational transparency with AURUM EV.";
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "Investment | EV Fleet Opportunities & Calculator",
-  description:
-    "Explore electric two-wheeler fleet investment plans (2 to 50 EVs), interactive 48-month rental calculator, per-EV pricing, and operational transparency with Aurum Fleet Solutions Pvt Ltd.",
+  title: "EV Fleet Investment | 48-Month Plans & Calculator",
+  description: INVEST_DESC,
   path: "/invest",
   keywords: [
     "EV fleet investment India",
@@ -55,9 +58,18 @@ export default async function InvestPage({
     { name: "Invest", path: "/invest" },
   ]);
   const mobilityServicesJsonLd = buildMobilityServicesJsonLd(appUrl);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/invest",
+    name: "EV Fleet Investment | 48-Month Plans & Calculator | AURUM EV",
+    description: INVEST_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F4F4F4]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}

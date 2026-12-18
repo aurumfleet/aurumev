@@ -6,12 +6,19 @@ import { Footer } from "@/components/Footer";
 import { query } from "@/lib/db";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
 import { getAppUrl } from "@/lib/app-url";
-import { buildBreadcrumbJsonLd, buildPageMetadata, safeJsonLd } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  safeJsonLd,
+} from "@/lib/seo";
+
+const BLOG_DESC =
+  "Articles on urban electric mobility, delivery fleet economics, preventive EV maintenance, and sustainable two-wheeler operations by AURUM EV.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Insights & Electric Mobility Blog",
-  description:
-    "Articles on urban electric mobility, delivery fleet economics, preventive EV maintenance, and sustainable two-wheeler operations by AURUM EV.",
+  description: BLOG_DESC,
   path: "/blog",
   keywords: [
     "electric mobility blog India",
@@ -102,13 +109,23 @@ export default async function BlogPage() {
 
   const featured = posts[0];
   const rest = posts.slice(1);
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd(getAppUrl(), [
+  const appUrl = getAppUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(appUrl, [
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog" },
   ]);
+  const webPageJsonLd = buildWebPageJsonLd(appUrl, {
+    path: "/blog",
+    name: "Insights & Electric Mobility Blog | AURUM EV",
+    description: BLOG_DESC,
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webPageJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
