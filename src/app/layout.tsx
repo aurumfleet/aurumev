@@ -25,7 +25,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const appUrl = getAppUrl();
 const googleSiteVerification =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "fe-Cbajv_vzlHzAkDgeDlugy6nmQtfx7cRqcZV7O92s";
 const bingSiteVerification =
   process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || "";
 
