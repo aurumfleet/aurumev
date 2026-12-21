@@ -20,13 +20,13 @@ const HERO_SCENES: HeroScene[] = [
     id: "rapido",
     thumbLabel: "Urban Riders",
     image: "/images/aurum-rapido.jpg",
-    alt: "Delivery rider seated beside the white-and-gold Aurum EV electric scooter in an urban business district",
+    alt: "Delivery rider seated beside the matte-black and gold Aurum EV electric scooter in an urban business district",
   },
   {
     id: "blinkit",
     thumbLabel: "Quick Commerce",
     image: "/images/aurum-blinkit.jpg",
-    alt: "Blinkit partner riding a white-and-gold Aurum EV electric scooter",
+    alt: "Blinkit partner riding a matte-black and gold Aurum EV electric scooter",
   },
   {
     id: "swiggy",
@@ -44,7 +44,7 @@ const HERO_SCENES: HeroScene[] = [
     id: "porter",
     thumbLabel: "B2B Logistics",
     image: "/images/aurum-porter.jpg",
-    alt: "Porter B2B logistics partner loading packages beside a blue-accented Aurum EV scooter",
+    alt: "Porter B2B logistics partner loading packages beside a matte-black Aurum EV scooter",
   },
 ];
 

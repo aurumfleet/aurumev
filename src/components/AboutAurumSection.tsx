@@ -8,9 +8,9 @@ const SHOWCASE_VIEWS = [
   {
     id: "asset",
     label: "01 · EV Asset",
-    caption: "White-Gold Aurum EV Flagship Scooter",
+    caption: "Matte-Black Aurum EV Flagship Scooter",
     image: "/images/aurum-ev-studio.png",
-    alt: "Studio profile of the white and gold Aurum EV electric two-wheeler",
+    alt: "Studio profile of the matte-black and gold Aurum EV electric two-wheeler",
     isStudio: true,
   },
   {

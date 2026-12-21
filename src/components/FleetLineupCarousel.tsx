@@ -109,7 +109,7 @@ export function FleetLineupCarousel({
                   fill
                   className={`transition-transform duration-500 ease-out group-hover:scale-105 ${
                     cleanImage.includes("studio")
-                      ? "object-contain p-2 mix-blend-multiply"
+                      ? "object-contain p-2 drop-shadow-[0_14px_24px_rgba(15,15,15,0.14)]"
                       : "object-cover"
                   }`}
                   sizes="(max-width: 640px) 90vw, 480px"
