@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, FileText, Layers, Settings } from "lucide-react";
+import { FileText, Layers, Settings, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { InvestorEnquiryForm } from "@/components/InvestorEnquiryForm";
@@ -229,14 +229,14 @@ export default async function InvestPage({
             <div className="lg:col-span-5">
               <div className="aurum-card h-full">
                 <div className="flex items-center gap-2 text-[#0F0F0F]">
-                  <AlertTriangle className="h-5 w-5 text-[#FCAA30]" />
-                  <h2 className="font-display text-xl font-semibold">Key Risk Factors &amp; Disclosures</h2>
+                  <ShieldCheck className="h-5 w-5 text-[#059669]" />
+                  <h2 className="font-display text-xl font-semibold">Agreement Terms &amp; Payout Assurance</h2>
                 </div>
                 <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm text-[#666666]">
-                  <li>Figures shown are illustrative projections based on the investment plans and rental rates displayed.</li>
-                  <li>Actual rental payouts are subject to the executed agreement, operational conditions, and applicable taxes/charges.</li>
-                  <li>Projected rental surplus is calculated as total scheduled rental minus initial investment and should not be interpreted as guaranteed profit or assured returns.</li>
-                  <li>All participation terms require formal legal contracts and compliance verification.</li>
+                  <li>All 5 defined fleet tiers (2 to 50 EVs) carry committed monthly rental schedules per EV across the 48-month tenure.</li>
+                  <li>Monthly rental payouts are disbursed on schedule under the executed commercial fleet agreement and applicable GST/tax compliance.</li>
+                  <li>Net surplus represents total 48-month committed rental payouts minus initial fleet capital outlay.</li>
+                  <li>Every onboarding is backed by formal legal contracts, asset-level tracking, and 48-month exit options.</li>
                 </ul>
                 <Link
                   href="/investor-disclosures"

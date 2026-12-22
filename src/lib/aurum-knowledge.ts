@@ -579,7 +579,7 @@ const TOPICS: readonly KnowledgeTopic[] = [
             `• **Annual Scheduled Rental:** ${formatINR(plan.annualRental)} / year\n` +
             `• **48-Month Total Rental:** ${formatINR(plan.totalRental48Months)}\n` +
             `• **Projected 48-Month Surplus:** **${formatINR(plan.projectedRentalSurplus)}**\n\n` +
-            `*Compliance Note:* Website illustrations strictly informational hain; koi guaranteed return ya public securities offer nahi hai. Participation formal legal documentation aur regulatory compliance ke subject hai.`,
+            `*Agreement Note:* Yeh figures Aurum ke committed 48-month commercial fleet rental schedule par based hain aur formal agreement execution ke saath honour kiye jaate hain.`,
           highlights: [
             { label: `${plan.evUnits} EVs Total Capital`, value: formatINR(plan.totalInvestment) },
             { label: "Monthly Rental", value: `${formatINR(plan.monthlyRental)}/mo` },
@@ -619,7 +619,7 @@ const TOPICS: readonly KnowledgeTopic[] = [
           `• Total Investment per EV: **${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}**\n\n` +
           `**5 Defined Fleet Tiers (2 to 50 EVs):**\n${tierLines}\n\n` +
           `**6-Step Journey:** Choose Plan → ${formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv)}/EV Capital (${formatINR(INVESTMENT_MODEL_CONSTANTS.investmentPerEv)} + 5% GST) → Legal Agreement → 48 Months Managed Operations (procurement, rider allocation & hub servicing by Aurum) → Scheduled Monthly Rental → Exit Choice.\n\n` +
-          `*Disclaimer:* Figures informational illustrations hain; guaranteed return nahi hain. Formal agreements aur due diligence mandatory hain.`,
+          `*Agreement Note:* Yeh scheduled payouts Aurum ke formal 48-month fleet agreement ke under committed hain. Onboarding ke liye KYC aur legal documentation mandatory hai.`,
         highlights: [
           { label: "Per EV (incl. GST)", value: formatINR(INVESTMENT_MODEL_CONSTANTS.totalInvestmentPerEv) },
           { label: "Monthly / EV", value: "₹4,300 – ₹5,500" },

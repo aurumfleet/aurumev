@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, ChevronDown, Info } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { RevealOnScroll } from "@/components/MotionPrimitives";
 import {
   ALL_COMPUTED_PLANS,
@@ -259,32 +259,6 @@ export function FleetTiersSchedule() {
               </div>
             );
           })}
-        </div>
-      </RevealOnScroll>
-
-      {/* Important Investment Disclaimer */}
-      <RevealOnScroll delayMs={100}>
-        <div className="rounded-2xl border border-[#CBD5E1]/70 border-l-4 border-l-[#FCAA30] bg-white px-5 py-4 shadow-sm sm:px-7 sm:py-5">
-          <div className="flex items-start gap-3.5">
-            <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#9E7524]"
-              strokeWidth={1.8}
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9E7524]">
-                Important Investment Disclaimer
-              </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#666666] sm:text-[13px]">
-                Figures shown are illustrative projections based on the investment plans and rental
-                rates displayed. Actual rental payouts are subject to the executed agreement,
-                applicable conditions, operational arrangements, taxes and other applicable
-                charges. Projected rental surplus is calculated as total scheduled rental minus
-                initial investment and should not be interpreted as guaranteed profit or assured
-                returns.
-              </p>
-            </div>
-          </div>
         </div>
       </RevealOnScroll>
     </div>

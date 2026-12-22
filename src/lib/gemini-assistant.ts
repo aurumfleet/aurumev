@@ -146,7 +146,7 @@ function buildSystemInstruction(ctx: LiveKnowledgeContext | undefined): string {
     "  * Asked about rent price/tariff -> state concisely in 2–3 lines that Daily/Weekly/Monthly rates & deposit depend on hub & EV model and are confirmed within 24h after ₹0 online request.",
     "- Put follow-up topics in `followUps` instead of stuffing them into `reply`.",
     "- Use ONLY the verified facts below. NEVER invent rupee scooter tariffs, unverified battery specs/ranges, CIN, unverified metrics, or unverified people.",
-    "- For any investment figure, always add 1 short compliance line (informational illustration only, not guaranteed return).",
+    "- For any investment figure, add 1 short line noting that monthly rental payouts follow the committed 48-month commercial fleet agreement.",
     "",
     "=== COMPANY & LEADERSHIP ===",
     "- Legal Name: Aurum Fleet Solutions Private Limited (Brand: AURUM EV)",

@@ -68,7 +68,7 @@ export const DEFAULT_INVESTMENT_CONFIG: InvestmentConfig = {
     "Investment model details are currently being finalized. Contact our team for information.",
   demoCalculatorEnabled: false,
   disclosuresText:
-    "Any investment or fleet participation opportunity offered by Aurum Fleet Solutions Pvt Ltd is subject to formal legal documentation, contractual terms, and applicable regulatory compliance. No returns or payouts are guaranteed.",
+    "All fleet investment tiers offered by Aurum Fleet Solutions Pvt Ltd are governed by formal 48-month legal agreements with committed monthly rental payouts backed by active commercial EV fleet operations.",
 };
 
 export const DEFAULT_PRICING_SETTINGS: TaxPricingSettings = {

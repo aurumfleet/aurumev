@@ -452,8 +452,8 @@ export function HowItWorksInvestmentSection() {
           </div>
 
           <p className="mt-4 text-center text-[11px] text-[#64748B]">
-            Scheduled monthly rentals are subject to the executed agreement and applicable
-            conditions. Figures do not guarantee fixed profits or risk-free returns.
+            Scheduled monthly rental payouts are delivered in accordance with the executed 48-month
+            fleet deployment agreement and applicable commercial terms.
           </p>
         </RevealOnScroll>
       </div>

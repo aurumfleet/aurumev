@@ -125,7 +125,7 @@ export function InvestorPreviewSimulator({
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
         <p>
           {publicStatusMessage ||
-            "Figures shown are illustrative projections based on the investment plans and rental rates displayed, subject to formal agreement execution and applicable terms."}
+            "Scheduled monthly rentals and 48-month payout totals reflect Aurum's committed tier structure under the executed commercial fleet agreement."}
         </p>
       </div>
     </div>
