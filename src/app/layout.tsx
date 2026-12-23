@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { ClickPulseEffect } from "@/components/ClickPulseEffect";
 import { AurumCustomCursor } from "@/components/AurumCustomCursor";
+import { SantaFestiveWidget } from "@/components/SantaFestiveWidget";
 import { getAppUrl } from "@/lib/app-url";
 import {
   buildOrganizationJsonLd,
@@ -161,6 +162,7 @@ export default function RootLayout({
         {children}
         <AurumCustomCursor />
         <ClickPulseEffect />
+        <SantaFestiveWidget />
       </body>
     </html>
   );
